@@ -40,26 +40,31 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       supportedLocale === DEFAULT_LOCALE ? baseUrl : `${baseUrl}/${supportedLocale}`
     ])
   ) as Record<string, string>
+  languageAlternates['x-default'] = baseUrl
   
   return {
     title: t('title'),
     description: t('description'),
     openGraph: {
-    images: OG_IMAGES,
+      images: OG_IMAGES,
       title: t('title'),
       description: t('description'),
       type: "website",
       url: canonicalUrl,
+      siteName: "Datetime.app",
     },
     twitter: {
-    images: TWITTER_IMAGES,
+      images: TWITTER_IMAGES,
       card: "summary_large_image",
       title: t('title'),
       description: t('description'),
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: languageAlternates
+      languages: languageAlternates,
+      types: {
+        'application/rss+xml': `${baseUrl}/blog/rss.xml`,
+      },
     },
     icons: {
       icon: [
@@ -103,17 +108,33 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "WebApplication",
-              "name": "Datetime.app",
-              "url": "https://datetime.app",
-              "applicationCategory": "UtilitiesApplication",
-              "operatingSystem": "All",
-              "description": "World clock, time zone converter, calendar, and date tools",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              }
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://datetime.app/#organization",
+                  "name": "Datetime.app",
+                  "url": "https://datetime.app",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://datetime.app/favicon-512x512.png"
+                  },
+                  "sameAs": [
+                    "https://github.com/airyland/datetime.app",
+                    "https://x.com/we_webmaster",
+                    "https://www.producthunt.com/products/datetime-app-world-clock-time"
+                  ]
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://datetime.app/#website",
+                  "name": "Datetime.app",
+                  "url": "https://datetime.app",
+                  "inLanguage": locale,
+                  "publisher": {
+                    "@id": "https://datetime.app/#organization"
+                  }
+                }
+              ]
             })
           }}
         />

@@ -10,6 +10,7 @@ import '../../app/[locale]/blog/blog.css'
 
 interface BlogPostData extends BlogPostMeta {
   content: string
+  updated?: string
 }
 
 export default function BlogPost({ post, relatedPosts, locale }: { post: BlogPostData; relatedPosts: BlogPostData[]; locale: string }) {
@@ -34,8 +35,8 @@ export default function BlogPost({ post, relatedPosts, locale }: { post: BlogPos
     <article>
       <PageIntro
         wide
-        crumbs={[{ label: 'Home', href: getLocalePath('/', locale) }, { label: 'Blog', href: getLocalePath('/blog', locale) }, { label: post.tags[0] ?? 'Article' }]}
-        eyebrow={`${formatDate(post.date, true)} · ${post.readTime}`}
+        crumbs={[{ label: 'Home', href: getLocalePath('/', locale) }, { label: 'Blog', href: '/blog' }, { label: post.tags[0] ?? 'Article' }]}
+        eyebrow={`${formatDate(post.date, true)}${post.updated ? ` · Updated ${formatDate(post.updated, true)}` : ''} · ${post.readTime}`}
         title={post.title}
         description={post.description}
       />
@@ -43,7 +44,7 @@ export default function BlogPost({ post, relatedPosts, locale }: { post: BlogPos
         <div className="mx-auto max-w-[720px]">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3.5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className={monoLabel}>By {post.author}</span>
+              <Link href="/about" className={`${monoLabel} hover:text-ink`}>By {post.author}</Link>
               {post.tags.map((tag) => (
                 <span key={tag} className="rounded-full border border-line2 px-2.5 py-[3px] font-mono text-[10.5px] uppercase tracking-[.08em] text-subtle">{tag}</span>
               ))}
@@ -53,8 +54,15 @@ export default function BlogPost({ post, relatedPosts, locale }: { post: BlogPos
             </button>
           </div>
           <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
-          <div className="mt-12 border-t border-line pt-6">
-            <Link href={getLocalePath('/blog', locale)} className="text-sm font-medium text-ink underline underline-offset-[3px]">
+          <div className="mt-10 rounded-[14px] border border-line bg-surface p-5 text-sm leading-relaxed text-subtle">
+            <div className={monoLabel}>Editorial Note</div>
+            <p className="m-0 mt-2">
+              Published by <Link href="/about" className="font-medium text-ink underline underline-offset-2">{post.author}</Link>. Time zone and calendar references follow the IANA Time Zone Database and ISO 8601 standards. Spot an error?{" "}
+              <a href="https://github.com/airyland/datetime.app/issues" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">Report it on GitHub</a>.
+            </p>
+          </div>
+          <div className="mt-8 border-t border-line pt-6">
+            <Link href="/blog" className="text-sm font-medium text-ink underline underline-offset-[3px]">
               ← All articles
             </Link>
           </div>

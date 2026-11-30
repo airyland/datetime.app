@@ -1,11 +1,37 @@
-# https://datetime.app llms.txt
+# Datetime.app
 
-> This site offers tools for tracking current time, converting time zones, viewing world clocks, managing calendars, and calculating sunrise and sunset times, catering to users needing accurate time-related information across different locations.
+> Datetime.app is a free, multilingual (14 languages) world clock, time zone converter, calendar, and date utility suite built on the IANA Time Zone Database (tzdb), ISO 8601 standards, and open-source holiday datasets.
 
-- [World Time and Tools](https://datetime.app): Display current time, world clock, calendar, time zone conversions, and related tools.
-- [Current Time in Paris](https://datetime.app/cities/paris): Displays the current time and timezone information for Paris, France.
-- [Current Time in Tokyo](https://datetime.app/cities/tokyo): Displays current time and timezone information for Tokyo, Japan.
-- [Current Time in London](https://datetime.app/cities/london): Provides current time and timezone information for London, United Kingdom.
-- [Current Time in New York](https://datetime.app/cities/new-york): Displays current time and timezone information for New York City.
-- [Current Time in Sydney](https://datetime.app/cities/sydney): Displays current time and timezone information for Sydney, Australia.
-- [Current Time in Beijing](https://datetime.app/cities/beijing): Displays the current time and timezone information for Beijing, China.
+## Core Tools
+
+- [World Clock & Time Zone Converter](https://datetime.app): Live local time, multi-city world clock, timezone comparison timeline, and quick format copying (ISO 8601, Unix, RFC 2822).
+- [Live UTC Clock](https://datetime.app/utc): Current Coordinated Universal Time (UTC) with ISO 8601, Unix timestamp, and UTC offset reference.
+- [Time Difference Calculator](https://datetime.app/time-difference): Compare current times, exact hour offsets, and overlapping working hours between major cities (e.g., [New York vs London](https://datetime.app/time-difference/new-york-vs-london), [London vs Tokyo](https://datetime.app/time-difference/london-vs-tokyo)).
+- [Unix Timestamp Converter](https://datetime.app/unix-timestamp): Convert Unix epoch timestamps (seconds and milliseconds) to UTC, local time, and ISO 8601, and vice versa.
+- [Age Calculator](https://datetime.app/age-calculator): Calculate exact age in years, months, days, hours, and next birthday countdown.
+- [Year Progress Bar](https://datetime.app/year-progress-bar): Live percentage of the current year elapsed and remaining days.
+- [Online Alarm Clock](https://datetime.app/alarm): Browser-based alarm clock with custom tones and presets.
+- [Holiday Countdowns](https://datetime.app/countdown): Live countdowns to major global holidays and events.
+- [Embeddable Widgets](https://datetime.app/embed): Lightweight iframe widgets for embedding live clocks and year progress bars.
+
+## Reference Databases
+
+- [IANA Time Zone Directory](https://datetime.app/iana-timezones): Browse IANA timezone identifiers (e.g., `America/New_York`, `Europe/London`, `Asia/Tokyo`) with standard/DST offsets and coordinates.
+- [Major Time Zone Abbreviations](https://datetime.app/timezones/est): Live time and DST details for PST, EST, CST, GMT, CET, IST, JST, AEST, and more.
+- [World Cities](https://datetime.app/cities/new-york): Current local time, UTC offset, DST status, and timezone facts for major cities including [London](https://datetime.app/cities/london), [Tokyo](https://datetime.app/cities/tokyo), [Paris](https://datetime.app/cities/paris), [Sydney](https://datetime.app/cities/sydney), and [Beijing](https://datetime.app/cities/beijing).
+- [Public Holidays Calendar](https://datetime.app/holidays): National and regional public holidays by country and year (e.g., [United States](https://datetime.app/holidays/us), [United Kingdom](https://datetime.app/holidays/gb), [Japan](https://datetime.app/holidays/jp)).
+- [Yearly & Monthly Calendars](https://datetime.app/calendar/2026): Printable yearly and monthly calendars with week numbers.
+- [Time & Date Glossary](https://datetime.app/glossary): Concise technical definitions for [UTC](https://datetime.app/glossary/utc), [GMT](https://datetime.app/glossary/gmt), [ISO 8601](https://datetime.app/glossary/iso-8601), [Unix Timestamp](https://datetime.app/glossary/unix-timestamp), [DST](https://datetime.app/glossary/dst), [Leap Second](https://datetime.app/glossary/leap-second), [Atomic Time](https://datetime.app/glossary/atomic-time), [Julian Date](https://datetime.app/glossary/julian-date), and [Epoch](https://datetime.app/glossary/epoch).
+
+## Articles & Documentation
+
+- [Datetime.app Blog](https://datetime.app/blog): Guides on time zones, NTP time synchronization, cross-timezone scheduling, and the history of timekeeping.
+- [RSS Feed](https://datetime.app/blog/rss.xml): Atom/RSS syndication feed of published articles.
+- [About & Methodology](https://datetime.app/about): Data sources (IANA tzdb, `date-holidays`, `Intl.DateTimeFormat`), accuracy notes, and open-source repository.
+- [Changelog](https://datetime.app/changelog): Release history and feature updates.
+
+## Data Sources & Localization
+
+- Time zone and DST rules are powered by the IANA Time Zone Database via standard ECMAScript `Intl` APIs and `spacetime`.
+- Public holiday schedules are sourced from `date-holidays`.
+- Available in 14 languages: English (`/`), Simplified Chinese (`/zh-hans`), Traditional Chinese (`/zh-hant`), Arabic (`/ar`), German (`/de`), Spanish (`/es`), French (`/fr`), Hindi (`/hi`), Italian (`/it`), Japanese (`/ja`), Korean (`/ko`), Portuguese (`/pt`), Russian (`/ru`), and Turkish (`/tr`).

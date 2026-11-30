@@ -16,10 +16,10 @@ export interface BlogPostMeta {
 export const formatDate = (iso: string, long = false) =>
   new Date(iso).toLocaleDateString('en-US', { month: long ? 'long' : 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
-export default function BlogCard({ post, locale }: { post: BlogPostMeta; locale: string }) {
+export default function BlogCard({ post }: { post: BlogPostMeta; locale?: string }) {
   return (
     <Link
-      href={getLocalePath(`/blog/${post.slug}`, locale)}
+      href={`/blog/${post.slug}`}
       className="flex min-h-[220px] flex-col justify-between gap-6 rounded-[18px] border border-line bg-surface p-[22px] text-ink transition-colors hover:border-ink"
     >
       <div>

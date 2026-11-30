@@ -569,7 +569,7 @@ export default function Home({ initialTime }: { initialTime: number }) {
   const regionEntries = Object.entries(globalCitiesByRegion)
 
   return (
-    <main className="flex min-h-screen flex-col bg-paper text-ink">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       {/* ============ Hero ============ */}
       <Section top="clamp(20px,4vw,44px)">
         <div className="flex flex-wrap items-start justify-between gap-5">
@@ -1090,6 +1090,6 @@ export default function Home({ initialTime }: { initialTime: number }) {
         isFullscreen={isFullscreen}
         onClose={() => setIsFullscreen(false)}
       />
-    </main>
+    </div>
   )
 }

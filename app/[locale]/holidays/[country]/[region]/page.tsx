@@ -9,6 +9,7 @@ import {
 import RegionHolidaysClientPage from "./client-page"
 import { Metadata } from "next"
 import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld"
 
 interface RegionHolidaysProps {
   params: Promise<{ country: string; region: string }>
@@ -23,7 +24,8 @@ export async function generateMetadata({ params, searchParams: searchParamsPromi
   if (!countryInfo) {
     return {
       title: "Country Not Found | Datetime.app",
-      description: "The requested country could not be found."
+      description: "The requested country could not be found.",
+      robots: { index: false, follow: true },
     }
   }
   
@@ -33,25 +35,35 @@ export async function generateMetadata({ params, searchParams: searchParamsPromi
   if (!regionInfo) {
     return {
       title: "Region Not Found | Datetime.app",
-      description: "The requested region could not be found."
+      description: "The requested region could not be found.",
+      robots: { index: false, follow: true },
     }
   }
   
   const year = searchParams.year ? parseInt(searchParams.year) : new Date().getFullYear()
+  const canonicalUrl = `https://datetime.app/holidays/${countryInfo.code.toLowerCase()}/${regionInfo.code.toLowerCase()}`
+  const title = `${regionInfo.name}, ${countryInfo.name} Holidays ${year} | Regional Holiday Calendar | Datetime.app`
+  const description = `Complete list of public holidays and observances in ${regionInfo.name}, ${countryInfo.name} for ${year}. Regional holidays, bank holidays, and special observances with dates.`
   
   return {
-    title: `${regionInfo.name}, ${countryInfo.name} Holidays ${year} | Regional Holiday Calendar | Datetime.app`,
-    description: `Complete list of public holidays and observances in ${regionInfo.name}, ${countryInfo.name} for ${year}. Regional holidays, bank holidays, and special observances with dates.`,
+    title,
+    description,
     keywords: [`${regionInfo.name} holidays`, `${countryInfo.name} regional holidays`, `${regionInfo.name} holiday calendar`, `${year} holidays`, `regional holidays ${countryInfo.name}`],
     openGraph: {
-    images: OG_IMAGES,
-      title: `${regionInfo.name}, ${countryInfo.name} Holidays ${year} | Regional Holiday Calendar | Datetime.app`,
-      description: `Complete list of public holidays and observances in ${regionInfo.name}, ${countryInfo.name} for ${year}. Regional holidays, bank holidays, and special observances with dates.`,
+      images: OG_IMAGES,
+      title,
+      description,
       type: "website",
-      url: `https://datetime.app/holidays/${country}/${region}`,
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
     alternates: {
-      canonical: `https://datetime.app/holidays/${country}/${region}`
+      canonical: canonicalUrl
     }
   }
 }
@@ -90,7 +102,15 @@ export default async function RegionHolidaysPage({ params, searchParams }: Regio
   const holidays = await getHolidays(query.data)
   
   return (
-    <main>
+    <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://datetime.app" },
+          { name: "Holidays", url: "https://datetime.app/holidays" },
+          { name: countryInfo.name, url: `https://datetime.app/holidays/${countryInfo.code.toLowerCase()}` },
+          { name: regionInfo.name, url: `https://datetime.app/holidays/${countryInfo.code.toLowerCase()}/${regionInfo.code.toLowerCase()}` },
+        ]}
+      />
       <PageIntro
         crumbs={[
           { label: "Home", href: "/" },
@@ -135,6 +155,6 @@ export default async function RegionHolidaysPage({ params, searchParams }: Regio
           </p>
         </Card>
       </Section>
-    </main>
+    </div>
   )
 }

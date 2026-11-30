@@ -2,16 +2,15 @@ import { Metadata } from 'next'
 import { PageIntro, Section, Card } from "@/components/ds"
 import ChangelogList from "./changelog-list"
 import { getLocalePath } from '@/lib/locale-utils'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, englishOnlyAlternates } from "@/lib/seo"
 
 interface ChangelogPageProps {
   params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params: paramsPromise }: ChangelogPageProps): Promise<Metadata> {
-  const params = await paramsPromise
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'Changelog - Datetime.app',
+    title: 'Changelog | Datetime.app',
     description: 'Stay up to date with the latest features, improvements, and bug fixes to Datetime.app.',
     keywords: [
       'changelog',
@@ -21,22 +20,19 @@ export async function generateMetadata({ params: paramsPromise }: ChangelogPageP
       'improvements',
       'datetime.app'
     ].join(', '),
-    alternates: {
-      canonical: params.locale === 'en' 
-        ? 'https://datetime.app/changelog'
-        : `https://datetime.app/${params.locale}/changelog`
-    },
+    alternates: englishOnlyAlternates('changelog'),
     openGraph: {
-    images: OG_IMAGES,
-      title: 'Changelog - Datetime.app',
+      images: OG_IMAGES,
+      title: 'Changelog | Datetime.app',
       description: 'Stay up to date with the latest features, improvements, and bug fixes to Datetime.app.',
       type: 'website',
+      url: 'https://datetime.app/changelog',
       siteName: 'Datetime.app'
     },
     twitter: {
-    images: TWITTER_IMAGES,
+      images: TWITTER_IMAGES,
       card: 'summary_large_image',
-      title: 'Changelog - Datetime.app',
+      title: 'Changelog | Datetime.app',
       description: 'Stay up to date with the latest features, improvements, and bug fixes to Datetime.app.'
     }
   }
@@ -217,7 +213,7 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
   const { locale } = await params
 
   return (
-    <main>
+    <div>
       <PageIntro
         crumbs={[{ label: 'Home', href: getLocalePath('/', locale) }, { label: 'Changelog' }]}
         eyebrow="Release notes"
@@ -248,6 +244,6 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
           </ul>
         </Card>
       </Section>
-    </main>
+    </div>
   )
 }

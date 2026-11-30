@@ -2,7 +2,7 @@
 title: A Brief History of Timekeeping: From Sundials to Atomic Clocks
 description: How did humans go from watching shadows on the ground to counting atom vibrations? Here's the surprisingly weird story of how we learned to measure time.
 date: 2025-12-31
-author: Site Team
+author: Datetime.app Editorial Team
 tags: [timekeeping history, sundials, atomic clocks, horology]
 keywords: history of timekeeping, sundial history, atomic clock accuracy, pendulum clock invention, water clock clepsydra, how clocks evolved
 image: /images/blog/timekeeping-history.jpg

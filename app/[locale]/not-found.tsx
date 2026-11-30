@@ -10,47 +10,48 @@ export default function NotFound() {
   const locale = useLocale()
   const t = useTranslations("notFound")
 
+  const currentYear = new Date().getFullYear()
   const tools = [
     {
       title: t("worldClock"),
       description: t("worldClockDesc"),
-      path: "/",
+      href: getLocalePath("/", locale),
       icon: Globe,
     },
     {
       title: t("ageCalculator"),
       description: t("ageCalculatorDesc"),
-      path: "/age-calculator",
+      href: getLocalePath("/age-calculator", locale),
       icon: Calculator,
     },
     {
       title: t("calendar"),
       description: t("calendarDesc"),
-      path: "/calendar/2026",
+      href: getLocalePath(`/calendar/${currentYear}`, locale),
       icon: Calendar,
     },
     {
       title: t("holidays"),
       description: t("holidaysDesc"),
-      path: "/holidays",
+      href: "/holidays",
       icon: PartyPopper,
     },
     {
       title: t("yearProgress"),
       description: t("yearProgressDesc"),
-      path: "/year-progress-bar",
+      href: getLocalePath("/year-progress-bar", locale),
       icon: TrendingUp,
     },
     {
       title: t("utcTime"),
       description: t("utcTimeDesc"),
-      path: "/utc",
+      href: getLocalePath("/utc", locale),
       icon: Clock,
     },
   ]
 
   return (
-    <main>
+    <div>
       <Section top="clamp(40px,7vw,96px)">
         <div className="max-w-[760px]">
           <p className="m-0 font-mono text-[clamp(64px,12vw,140px)] font-light leading-none tracking-[-0.05em] text-line2 select-none">404</p>
@@ -60,10 +61,10 @@ export default function NotFound() {
       </Section>
       <Section top="clamp(32px,4vw,56px)" className="pb-[clamp(56px,8vw,96px)]">
         <div className="grid gap-3.5" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,300px),1fr))" }}>
-          {tools.map(({ title, description, path, icon: Icon }) => (
+          {tools.map(({ title, description, href, icon: Icon }) => (
             <Link
-              key={path}
-              href={getLocalePath(path, locale)}
+              key={href}
+              href={href}
               className={`${cardClass} block p-[22px] transition-colors hover:border-ink`}
             >
               <span aria-hidden="true" className="inline-flex size-9 items-center justify-center rounded-full border border-line2 text-brand">
@@ -75,6 +76,6 @@ export default function NotFound() {
           ))}
         </div>
       </Section>
-    </main>
+    </div>
   )
 }

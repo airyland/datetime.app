@@ -6,7 +6,9 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Copy, Check } from "lucide-react"
 import { PageIntro, Section, SectionHeading, Faq, RowLink, CardList, cardClass, monoLabel, h2Class } from "@/components/ds"
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld"
 import { getLocalePath } from '@/lib/locale-utils'
+import { localeUrl } from '@/lib/seo'
 import { 
   getTimezoneById, 
   getCurrentTimeForTimezone,
@@ -146,7 +148,14 @@ export default function TimezoneDetailPage({ params }: TimezoneDetailPageProps) 
   ]
 
   return (
-    <main>
+    <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: localeUrl(locale) },
+          { name: 'IANA Timezones', url: localeUrl(locale, 'iana-timezones') },
+          { name: timezone.id, url: localeUrl(locale, `iana-timezones/${encodeURIComponent(timezone.id)}`) },
+        ]}
+      />
       <PageIntro
         crumbs={[
           { label: "Home", href: localeHref("/") },
@@ -307,6 +316,6 @@ export default function TimezoneDetailPage({ params }: TimezoneDetailPageProps) 
           </p>
         </div>
       </Section>
-    </main>
+    </div>
   )
 }

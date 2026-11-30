@@ -129,7 +129,7 @@ export default function IANATimezonesPage() {
   const filtering = !!searchQuery || selectedRegion !== 'all'
 
   return (
-    <main>
+    <div>
       <PageIntro
         crumbs={[{ label: "Home", href: getLocalePath("/", locale) }, { label: "Timezones" }]}
         eyebrow="IANA timezone database"
@@ -277,6 +277,6 @@ export default function IANATimezonesPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   )
 }

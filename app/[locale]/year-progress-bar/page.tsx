@@ -5,7 +5,7 @@ import { CardList, Faq, Pill, PageIntro, RowLink, Section, SectionHeading, Stat,
 import { getLocalePath } from "@/lib/locale-utils"
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-jsonld'
 import { getTranslations } from 'next-intl/server'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 
 // Generate metadata with current progress
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -15,16 +15,27 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const timeLeft = calculateTimeLeft(now)
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'yearProgress' })
+  const title = `${t('pageTitle', { year: currentYear })} - ${progress.toFixed(2)}% ${t('completeTitle')} | Datetime.app`
+  const description = `${t('subtitle', { year: currentYear, progress: progress.toFixed(2) })} (${timeLeft}).`
+  const canonicalUrl = localeUrl(locale, 'year-progress-bar')
 
   return {
-    title: `${t('pageTitle', { year: currentYear })} - ${progress.toFixed(2)}% ${t('completeTitle')} | Datetime.app`,
-    description: `Track ${currentYear} year progress in real-time. ${t('subtitle', { year: currentYear, progress: progress.toFixed(2) })} with ${timeLeft}. Monitor ${currentYear} completion percentage, track time remaining in ${currentYear}, and plan your goals for the current year.`,
+    title,
+    description,
     keywords: ["year progress", "year progress bar", `${currentYear} progress`, `${currentYear} year progress`, `${currentYear} completion`, `${progress.toFixed(0)}% complete`, "time left in year", `time left in ${currentYear}`, "days left in year", `days left in ${currentYear}`, "year completion", `${currentYear} tracker`, "current year progress", "time tracking", `${currentYear} statistics`],
+    alternates: pageAlternates('year-progress-bar', locale),
     openGraph: {
-    images: OG_IMAGES,
-      title: `${t('pageTitle', { year: currentYear })} - ${progress.toFixed(2)}% ${t('completeTitle')} | Datetime.app`,
-      description: `Track ${currentYear} year progress in real-time. ${t('subtitle', { year: currentYear, progress: progress.toFixed(2) })} with ${timeLeft}. Monitor ${currentYear} completion and plan your goals.`,
+      images: OG_IMAGES,
+      title,
+      description,
       type: "website",
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   }
 }
@@ -227,7 +238,7 @@ export default async function YearProgressBar({ params }: { params: Promise<{ lo
           }),
         }}
       />
-      <BreadcrumbJsonLd items={[{ name: "Home", url: "https://datetime.app" }, { name: "Year Progress Bar", url: "https://datetime.app/year-progress-bar" }]} />
+      <BreadcrumbJsonLd items={[{ name: "Home", url: localeUrl(locale) }, { name: t('pageTitle', { year: currentYear }), url: localeUrl(locale, 'year-progress-bar') }]} />
     </>
   )
 }

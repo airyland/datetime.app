@@ -1,16 +1,24 @@
 import { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { getLocalePath } from "@/lib/locale-utils"
-import { pageAlternates } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 import { PageIntro, Section, SectionHeading, Stat, StatGrid, Faq, monoLabel } from "@/components/ds"
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld"
 import EmbedDemo from "./embed-demo"
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "embed" })
-  return { title: t("metaTitle"), description: t("metaDesc"), alternates: pageAlternates("embed", locale), openGraph: {
-    images: OG_IMAGES, title: t("metaTitle"), description: t("metaDesc"), type: "website" } }
+  const title = t("metaTitle")
+  const description = t("metaDesc")
+  const canonicalUrl = localeUrl(locale, "embed")
+  return {
+    title,
+    description,
+    alternates: pageAlternates("embed", locale),
+    openGraph: { images: OG_IMAGES, title, description, type: "website", url: canonicalUrl },
+    twitter: { card: "summary_large_image", title, description, images: TWITTER_IMAGES },
+  }
 }
 
 export default async function EmbedPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,7 +26,13 @@ export default async function EmbedPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations({ locale, namespace: "embed" })
   const c = await getTranslations({ locale, namespace: "legal" })
   return (
-    <main>
+    <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: c("home"), url: localeUrl(locale) },
+          { name: t("crumb"), url: localeUrl(locale, "embed") },
+        ]}
+      />
       <PageIntro
         crumbs={[{ label: c("home"), href: getLocalePath("/", locale) }, { label: t("crumb") }]}
         eyebrow={t("eyebrow")}
@@ -49,6 +63,6 @@ export default async function EmbedPage({ params }: { params: Promise<{ locale: 
 
       <Faq title={t("faqTitle")} items={[1, 2, 3, 4, 5].map((n) => ({ q: t(`faq.q${n}`), a: t(`faq.a${n}`) }))} />
       <div className="pb-[clamp(56px,8vw,96px)]" />
-    </main>
+    </div>
   )
 }

@@ -2,7 +2,7 @@
 title: Understanding Time Zones Once and For All: GMT, UTC, CST, and Daylight Saving Time
 description: Confused by GMT, UTC, and CST? You're not alone. Here's a plain-English guide to understanding time zones, why they exist, and how to stop getting tripped up by them.
 date: 2025-12-10
-author: Site Team
+author: Datetime.app Editorial Team
 tags: [time zones, UTC, GMT, DST, guide]
 keywords: UTC time, GMT vs UTC difference, CST time zone, daylight saving time explained, what is UTC, time zone abbreviations
 image: /images/blog/timezone-guide.jpg

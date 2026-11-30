@@ -2,7 +2,7 @@
 title: Why Is Your Phone Time Always Correct? NTP Protocol Explained
 description: Ever wondered how your phone magically shows the right time everywhere you go? Here's the surprisingly elegant network protocol that makes it happen.
 date: 2025-12-23
-author: Site Team
+author: Datetime.app Editorial Team
 tags: [NTP, time synchronization, networking, technology]
 keywords: NTP protocol, network time protocol, how phones sync time, time synchronization, stratum levels, NTP servers, automatic time sync
 image: /images/blog/ntp-explained.jpg

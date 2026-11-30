@@ -1,7 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from 'next-intl/server'
-import { locales } from '@/i18n/request'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 
 interface LayoutProps {
   params: Promise<{ locale: string }>;
@@ -12,32 +11,27 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
   const params = await paramsPromise
   const locale = params.locale;
   const t = await getTranslations({ locale, namespace: 'ageCalculator' });
-
-  // Generate alternate language links for all supported locales
-  const languages = locales.reduce((acc, loc) => {
-    if (loc === 'en') {
-      acc[loc] = `https://datetime.app/age-calculator`;
-    } else {
-      acc[loc] = `https://datetime.app/${loc}/age-calculator`;
-    }
-    return acc;
-  }, {} as Record<string, string>);
+  const title = t('metaTitle');
+  const description = t('metaDescription');
+  const canonicalUrl = localeUrl(locale, 'age-calculator');
 
   return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
+    title,
+    description,
     keywords: t('metaKeywords').split(', '),
-    alternates: {
-      canonical: locale === 'en'
-        ? `https://datetime.app/age-calculator`
-        : `https://datetime.app/${locale}/age-calculator`,
-      languages
-    },
+    alternates: pageAlternates('age-calculator', locale),
     openGraph: {
-    images: OG_IMAGES,
-      title: t('metaTitle'),
-      description: t('metaDescription'),
+      images: OG_IMAGES,
+      title,
+      description,
       type: "website",
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   };
 }

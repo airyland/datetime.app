@@ -5,7 +5,8 @@ import { PageIntro, Section } from '@/components/ds'
 import { promises as fs } from 'fs'
 import path from 'path'
 import { getLocalePath } from '@/lib/locale-utils'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, englishOnlyAlternates } from "@/lib/seo"
+import { BreadcrumbJsonLd } from '@/components/breadcrumb-jsonld'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -15,21 +16,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t('title'),
     description: t('description'),
     openGraph: {
-    images: OG_IMAGES,
+      images: OG_IMAGES,
       title: t('title'),
       description: t('description'),
       type: 'website',
-      url: `https://datetime.app${getLocalePath("/blog", locale)}`,
+      url: 'https://datetime.app/blog',
     },
     twitter: {
-    images: TWITTER_IMAGES,
+      images: TWITTER_IMAGES,
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
     },
-    alternates: {
-      canonical: `https://datetime.app${getLocalePath("/blog", locale)}`,
-    },
+    alternates: englishOnlyAlternates('blog'),
   }
 }
 
@@ -39,8 +38,8 @@ async function getBlogPosts() {
     const fileContent = await fs.readFile(filePath, 'utf8')
     const posts = JSON.parse(fileContent)
     const now = new Date()
-    // Only show posts that are published AND have a date less than or equal to today
-    return posts.filter((post: any) => post.published && new Date(post.date) <= now)
+    // Only show posts that are published, indexable, AND have a date less than or equal to today
+    return posts.filter((post: any) => post.published && !post.noindex && new Date(post.date) <= now)
   } catch (error) {
     console.error('Error loading blog posts:', error)
     return []
@@ -54,6 +53,12 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: 'https://datetime.app' },
+          { name: 'Blog', url: 'https://datetime.app/blog' },
+        ]}
+      />
       <PageIntro
         crumbs={[{ label: 'Home', href: getLocalePath('/', locale) }, { label: 'Blog' }]}
         eyebrow="Blog"

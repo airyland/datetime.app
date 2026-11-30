@@ -108,14 +108,17 @@ export function Footer() {
             <ul className="flex flex-col gap-[9px]">
               <li><Link className={link} href={getLocalizedPath("/utc")} title={t('links.titleUtc')}>{t('nav.utc')}</Link></li>
               <li><Link className={link} href={getLocalizedPath(`/calendar/${year}`)} title={t('links.titleCalendar', { year })}>{t('nav.calendar')} {year}</Link></li>
-              <li><Link className={link} href={getLocalizedPath("/holidays")} title={t('links.titleHolidays')}>{t('nav.holidays')}</Link></li>
+              <li><Link className={link} href="/holidays" title={t('links.titleHolidays')}>{t('nav.holidays')}</Link></li>
               <li><Link className={link} href="/countdown" title="Holiday countdowns">Countdown</Link></li>
               <li><Link className={link} href={getLocalizedPath("/iana-timezones")} title={t('links.titleTimezones')}>{t('nav.timezones')}</Link></li>
+              <li><Link className={link} href="/blog" title="Datetime.app Blog">{t('nav.blog')}</Link></li>
             </ul>
           </div>
           <div>
             <div className={colLabel}>Tools</div>
             <ul className="flex flex-col gap-[9px]">
+              <li><Link className={link} href={getLocalizedPath("/time-difference")} title="Time difference calculator">Time Difference</Link></li>
+              <li><Link className={link} href={getLocalizedPath("/unix-timestamp")} title="Unix timestamp converter">Unix Timestamp</Link></li>
               <li><Link className={link} href={getLocalizedPath("/year-progress-bar")} title={t('links.titleYearProgress')}>{t('nav.yearProgress')}</Link></li>
               <li><Link className={link} href={getLocalizedPath("/age-calculator")} title={t('links.titleAgeCalculator')}>{t('nav.ageCalculator')}</Link></li>
               <li><Link className={link} href="/alarm" title="Online alarm clock">Alarm</Link></li>
@@ -125,11 +128,12 @@ export function Footer() {
           <div>
             <div className={colLabel}>Project</div>
             <ul className="flex flex-col gap-[9px]">
-              <li><Link className={link} href={getLocalizedPath("/about")} title={t('links.titleAbout')}>About</Link></li>
-              <li><Link className={link} href={getLocalizedPath("/changelog")} title="View changelog and updates">Changelog</Link></li>
+              <li><Link className={link} href="/about" title={t('links.titleAbout')}>About</Link></li>
+              <li><Link className={link} href="/changelog" title="View changelog and updates">Changelog</Link></li>
               <li><Link className={link} href={getLocalizedPath("/privacy")} title="Privacy policy">Privacy</Link></li>
               <li><Link className={link} href={getLocalizedPath("/terms")} title="Terms of service">Terms</Link></li>
               <li><Link className={link} href={getLocalizedPath("/embed")} title="Embed Datetime">Embed</Link></li>
+              <li><a className={link} href="/blog/rss.xml" title="Blog RSS Feed">RSS Feed</a></li>
               <li><a className={link} href="https://status.datetime.app" target="_blank" rel="noopener noreferrer" title="Service status">Status ↗</a></li>
               <li><a className={link} href="https://a.coffee/becool" target="_blank" rel="noopener noreferrer" title="More Products">More products ↗</a></li>
             </ul>

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: ["online alarm clock", "browser alarm", "web alarm", "alarm with custom sound", "free alarm clock"],
   alternates: { canonical: "https://datetime.app/alarm" },
-  openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, type: "website" },
+  openGraph: { images: OG_IMAGES, title: TITLE, description: DESCRIPTION, type: "website", url: "https://datetime.app/alarm" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: TWITTER_IMAGES },
 }
 

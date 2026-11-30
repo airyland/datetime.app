@@ -1,19 +1,13 @@
 [
   {
     "url": "/blog",
-    "lastmod": "2026-10-22",
+    "lastmod": "2026-11-30",
     "changefreq": "weekly",
     "priority": 0.8
   },
   {
     "url": "/blog/history-of-timekeeping-sundials-to-atomic-clocks",
     "lastmod": "2025-12-31",
-    "changefreq": "monthly",
-    "priority": 0.7
-  },
-  {
-    "url": "/blog/videocalling-app-free-video-calls-no-signup",
-    "lastmod": "2025-12-24",
     "changefreq": "monthly",
     "priority": 0.7
   },
@@ -43,7 +37,7 @@
   },
   {
     "url": "/blog/best-timezone-tools-2025",
-    "lastmod": "2025-09-14",
+    "lastmod": "2026-11-29",
     "changefreq": "monthly",
     "priority": 0.7
   }

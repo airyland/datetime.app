@@ -1,8 +1,7 @@
 import { Metadata } from "next"
 import { calculateYearProgress, calculateTimeLeft, getYearStatus } from "@/lib/year-progress"
 import { getTranslations } from 'next-intl/server'
-import { locales } from '@/i18n/request'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 
 interface LayoutProps {
   params: Promise<{ year: string; locale: string }>
@@ -15,7 +14,6 @@ export async function generateMetadata({ params: paramsPromise }: Omit<LayoutPro
   const locale = params.locale;
   const t = await getTranslations({ locale, namespace: 'yearProgress' });
 
-  // Handle invalid year (must match page.tsx ±15 year range)
   const currentYear = new Date().getFullYear();
   const minYear = currentYear - 15;
   const maxYear = currentYear + 15;
@@ -23,39 +21,36 @@ export async function generateMetadata({ params: paramsPromise }: Omit<LayoutPro
     return {
       title: "Invalid Year | Year Progress Bar | Datetime.app",
       description: `The requested year is invalid. Please select a valid year between ${minYear} and ${maxYear}.`,
+      robots: { index: false, follow: true },
     }
   }
-
-  // Generate alternate language links for all supported locales
-  const languages = locales.reduce((acc, loc) => {
-    if (loc === 'en') {
-      acc[loc] = `https://datetime.app/year-progress-bar/${year}`;
-    } else {
-      acc[loc] = `https://datetime.app/${loc}/year-progress-bar/${year}`;
-    }
-    return acc;
-  }, {} as Record<string, string>);
 
   const now = new Date()
   const progress = calculateYearProgress(now, year)
   const timeLeft = calculateTimeLeft(now, year)
   const { isCurrentYear, isCompleted, isFuture } = getYearStatus(now, year)
+  const title = t('yearMetaTitle', { year, progress: progress.toFixed(2) })
+  const description = t('yearMetaDescription', { year, progress: progress.toFixed(2), timeLeft, isCurrentYear, isCompleted, isFuture })
+  const path = `year-progress-bar/${year}`
+  const canonicalUrl = localeUrl(locale, path)
 
   return {
-    title: t('yearMetaTitle', { year, progress: progress.toFixed(2) }),
-    description: t('yearMetaDescription', { year, progress: progress.toFixed(2), timeLeft, isCurrentYear, isCompleted, isFuture }),
+    title,
+    description,
     keywords: t('yearMetaKeywords', { year }).split(', '),
-    alternates: {
-      canonical: locale === 'en'
-        ? `https://datetime.app/year-progress-bar/${year}`
-        : `https://datetime.app/${locale}/year-progress-bar/${year}`,
-      languages
-    },
+    alternates: pageAlternates(path, locale),
     openGraph: {
-    images: OG_IMAGES,
-      title: t('yearMetaTitle', { year, progress: progress.toFixed(2) }),
-      description: t('yearMetaDescription', { year, progress: progress.toFixed(2), timeLeft, isCurrentYear, isCompleted, isFuture }),
+      images: OG_IMAGES,
+      title,
+      description,
       type: "website",
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   }
 }

@@ -1,22 +1,26 @@
+import type { Metadata } from 'next'
 import { citiesData } from './metadata'
 import { getTranslations } from 'next-intl/server'
-import { SUPPORTED_LOCALES as locales } from '@/lib/locales'
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from '@/lib/seo'
 
 interface LayoutProps {
   params: Promise<{ city: string; locale: string }>;
   children: React.ReactNode;
 }
 
-export async function generateMetadata({ params: paramsPromise }: LayoutProps) {
+export async function generateMetadata({ params: paramsPromise }: LayoutProps): Promise<Metadata> {
   const params = await paramsPromise
   const city = params.city;
   const locale = params.locale;
-  if (!Object.hasOwn(citiesData, city)) return {};
+  if (!Object.hasOwn(citiesData, city)) {
+    return {
+      title: 'City Not Found | Datetime.app',
+      robots: { index: false, follow: true },
+    }
+  }
   const cityInfo = citiesData[city as keyof typeof citiesData];
-
   const t = await getTranslations({ locale, namespace: 'cities' });
 
-  // Get localized city and country names
   const getLocalizedCityName = (cityKey: string) => {
     try {
       return t(`cityNames.${cityKey}`);
@@ -36,40 +40,37 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps) {
   const localizedCityName = getLocalizedCityName(city);
   const localizedCountryName = getLocalizedCountryName(cityInfo.country);
 
-  // Generate alternate language links for all supported locales
-  const languages = locales.reduce((acc, loc) => {
-    if (loc === 'en') {
-      acc[loc] = `https://datetime.app/cities/${city}`;
-    } else {
-      acc[loc] = `https://datetime.app/${loc}/cities/${city}`;
-    }
-    return acc;
-  }, {} as Record<string, string>);
-
-  // Generate canonical URL
-  const canonical = locale === 'en'
-    ? `https://datetime.app/cities/${city}`
-    : `https://datetime.app/${locale}/cities/${city}`;
-
-  // Use translation templates for metadata
   const title = t('metaTitle', {
     cityName: localizedCityName,
-    countryName: localizedCountryName
+    countryName: localizedCountryName,
   });
 
   const description = t('metaDescription', {
     cityName: localizedCityName,
     countryName: localizedCountryName,
-    timezone: cityInfo.timezone
+    timezone: cityInfo.timezone,
   });
+
+  const path = `cities/${city}`
+  const canonicalUrl = localeUrl(locale, path)
 
   return {
     title,
     description,
-    alternates: {
-      canonical,
-      languages
-    }
+    alternates: pageAlternates(path, locale),
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: canonicalUrl,
+      images: OG_IMAGES,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: TWITTER_IMAGES,
+    },
   };
 }
 

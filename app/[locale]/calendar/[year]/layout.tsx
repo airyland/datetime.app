@@ -1,7 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from 'next-intl/server'
-import { locales } from '@/i18n/request'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 
 interface LayoutProps {
   params: Promise<{ year: string; locale: string }>
@@ -14,7 +13,6 @@ export async function generateMetadata({ params: paramsPromise }: Omit<LayoutPro
   const locale = params.locale;
   const t = await getTranslations({ locale, namespace: 'calendar' });
 
-  // Handle invalid year (must match page.tsx ±15 year range)
   const currentYear = new Date().getFullYear();
   const minYear = currentYear - 15;
   const maxYear = currentYear + 15;
@@ -22,40 +20,37 @@ export async function generateMetadata({ params: paramsPromise }: Omit<LayoutPro
     return {
       title: "Invalid Year | Calendar | Datetime.app",
       description: `The requested year is invalid. Please select a valid year between ${minYear} and ${maxYear}.`,
+      robots: { index: false, follow: true },
     }
   }
 
-  // Generate alternate language links for all supported locales
-  const languages = locales.reduce((acc, loc) => {
-    if (loc === 'en') {
-      acc[loc] = `https://datetime.app/calendar/${year}`;
-    } else {
-      acc[loc] = `https://datetime.app/${loc}/calendar/${year}`;
-    }
-    return acc;
-  }, {} as Record<string, string>);
-
   const isCurrentYear = year === currentYear;
   const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
-
   const yearType = isLeapYear ? t('leapYear') : t('regularYear');
   const currentYearSuffix = isCurrentYear ? ` (${t('currentYear')})` : '';
 
+  const title = t('yearMetaTitle', { year })
+  const description = t('yearMetaDescription', { year, yearType, currentYearSuffix })
+  const path = `calendar/${year}`
+  const canonicalUrl = localeUrl(locale, path)
+
   return {
-    title: t('yearMetaTitle', { year }),
-    description: t('yearMetaDescription', { year, yearType, currentYearSuffix }),
+    title,
+    description,
     keywords: t('yearMetaKeywords', { year, yearType }).split(', '),
-    alternates: {
-      canonical: locale === 'en'
-        ? `https://datetime.app/calendar/${year}`
-        : `https://datetime.app/${locale}/calendar/${year}`,
-      languages
-    },
+    alternates: pageAlternates(path, locale),
     openGraph: {
-    images: OG_IMAGES,
-      title: t('yearMetaTitle', { year }),
-      description: t('yearMetaDescription', { year, yearType, currentYearSuffix }),
+      images: OG_IMAGES,
+      title,
+      description,
       type: "website",
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   }
 }
@@ -63,12 +58,9 @@ export async function generateMetadata({ params: paramsPromise }: Omit<LayoutPro
 export async function generateStaticParams() {
   const currentYear = new Date().getFullYear();
   const years = [];
-  
-  // Generate pages for current year ± 5 years
   for (let year = currentYear - 5; year <= currentYear + 5; year++) {
     years.push({ year: year.toString() });
   }
-  
   return years;
 }
 

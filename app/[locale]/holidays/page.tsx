@@ -1,24 +1,16 @@
 import { Section, Card, PageIntro, h2Class } from "@/components/ds"
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld"
 import HolidaysClientPage from "./client-page"
-import { Metadata } from "next"
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
-
-export const metadata: Metadata = {
-  title: "World Holidays Calendar | Browse Holidays by Country | Datetime.app",
-  description: "Browse holidays from countries and regions around the world. Find public holidays, observances, and special days for over 200 countries with accurate dates.",
-  keywords: ["world holidays", "international holidays", "public holidays", "holiday calendar", "national holidays", "global holidays", "country holidays"],
-  openGraph: {
-    images: OG_IMAGES,
-    title: "World Holidays Calendar | Browse Holidays by Country | Datetime.app",
-    description: "Browse holidays from countries and regions around the world. Find public holidays, observances, and special days for over 200 countries with accurate dates.",
-    type: "website",
-    url: "https://datetime.app/holidays",
-  },
-}
 
 export default function HolidaysPage() {
   return (
-    <main>
+    <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://datetime.app" },
+          { name: "Holidays", url: "https://datetime.app/holidays" },
+        ]}
+      />
       <PageIntro
         crumbs={[{ label: "Home", href: "/" }, { label: "Holidays" }]}
         eyebrow="Holidays"
@@ -46,6 +38,6 @@ export default function HolidaysPage() {
           </p>
         </Card>
       </Section>
-    </main>
+    </div>
   )
 }

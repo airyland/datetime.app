@@ -4,7 +4,9 @@ import { use, useEffect, useState } from 'react'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { PageIntro, Section, SectionHeading, cardClass, monoLabel } from '@/components/ds'
+import { BreadcrumbJsonLd } from '@/components/breadcrumb-jsonld'
 import { getLocalePath } from '@/lib/locale-utils'
+import { localeUrl } from '@/lib/seo'
 import { citiesData } from '@/app/[locale]/cities/[city]/metadata'
 import { useTranslations } from 'next-intl'
 import { useLocale } from 'next-intl'
@@ -144,8 +146,41 @@ export default function TimeDifferencePage({ params }: TimeDiffPageProps) {
     { city: cityB, offset: offsetB, currentHour: currentHourB },
   ]
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What is the time difference between ${cityA.name} and ${cityB.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${cityA.name} (${cityA.timezone}, ${formatOffsetLabel(offsetA)}) and ${cityB.name} (${cityB.timezone}, ${formatOffsetLabel(offsetB)}) are ${hourDiff === t('sameTimezone') ? 'in the same time zone' : `${hourDiff} apart`}.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `What are the best overlapping business hours between ${cityA.name} and ${cityB.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: overlapCount > 0
+            ? `There are ${overlapCount} overlapping standard business hours (9:00 AM–6:00 PM local time) between ${cityA.name} and ${cityB.name}.`
+            : `Standard 9:00 AM–6:00 PM business hours do not directly overlap between ${cityA.name} and ${cityB.name}; scheduling early morning or evening slots is recommended.`,
+        },
+      },
+    ],
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: localeUrl(locale) },
+          { name: t('timeDifferenceBreadcrumb'), url: localeUrl(locale, 'time-difference') },
+          { name: `${cityA.name} vs ${cityB.name}`, url: localeUrl(locale, `time-difference/${cities}`) },
+        ]}
+      />
       <PageIntro
         crumbs={[
           { label: 'Home', href: getLocalePath('/', locale) },
@@ -284,6 +319,27 @@ export default function TimeDifferencePage({ params }: TimeDiffPageProps) {
           </div>
           <p className="m-0 mt-5 text-[13px] text-subtle">{t('localTimeNote')}</p>
         </div>
+
+        {/* GEO summary & cross-links */}
+        <div className={`${cardClass} mt-6 p-[clamp(18px,3vw,28px)] text-[15px] leading-[1.7] text-subtle`}>
+          <p className="m-0">
+            <strong className="font-medium text-ink">{cityA.name}</strong> ({cityA.timezone}, {formatOffsetLabel(offsetA)}) and{' '}
+            <strong className="font-medium text-ink">{cityB.name}</strong> ({cityB.timezone}, {formatOffsetLabel(offsetB)}) are{' '}
+            {hourDiff === t('sameTimezone') ? 'in the same time zone' : `${hourDiff} apart`}.{' '}
+            {overlapCount > 0
+              ? `They share ${overlapCount} overlapping standard business hours (9:00 AM–6:00 PM local time).`
+              : `Standard 9:00 AM–6:00 PM business hours do not directly overlap.`}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link href={getLocalePath(`/cities/${cityAKey}`, locale)} className="text-ink underline decoration-line2 underline-offset-4 hover:decoration-brand">
+              Current time in {cityA.name} &rarr;
+            </Link>
+            <Link href={getLocalePath(`/cities/${cityBKey}`, locale)} className="text-ink underline decoration-line2 underline-offset-4 hover:decoration-brand">
+              Current time in {cityB.name} &rarr;
+            </Link>
+          </div>
+        </div>
+
         <div className="mt-6">
           <Link href={listHref} className="text-sm text-subtle transition-colors hover:text-ink">
             &larr; {t('viewAllComparisons')}

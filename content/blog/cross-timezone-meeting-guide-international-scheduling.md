@@ -2,7 +2,7 @@
 title: The Ultimate Guide to Cross-Timezone Meetings: How to Schedule International Calls Without Losing Your Mind
 description: Tired of accidentally scheduling 3 AM calls for your Tokyo colleagues? Here's a practical guide to finding the best meeting times across time zones, with real strategies that actually work.
 date: 2025-12-17
-author: Site Team
+author: Datetime.app Editorial Team
 tags: [time zones, remote work, meetings, productivity]
 keywords: cross timezone meeting scheduling, international meeting time, best time for global meetings, schedule meetings across time zones, time zone overlap finder
 image: /images/blog/cross-timezone-meetings.jpg

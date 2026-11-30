@@ -5,17 +5,22 @@ import { getLocalePath } from "@/lib/locale-utils"
 import UnixTimestampClient from "./unix-timestamp-client"
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld"
 import { getTranslations } from "next-intl/server"
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "unixTimestamp" })
+  const title = `${t("pageTitle")} | Datetime.app`
+  const description = t("subtitle")
+  const canonicalUrl = localeUrl(locale, "unix-timestamp")
+
   return {
-    title: "Unix Timestamp Converter | Datetime.app",
-    description:
-      "Convert Unix timestamps to human-readable dates and back. See local time, UTC, ISO 8601, and relative time for any epoch value. Free online Unix / epoch timestamp converter.",
+    title,
+    description,
     keywords: [
       "unix timestamp",
       "epoch converter",
@@ -30,15 +35,19 @@ export async function generateMetadata({
       "iso 8601 converter",
       "unix time online",
     ],
-    alternates: {
-      canonical: "https://datetime.app/unix-timestamp",
-    },
+    alternates: pageAlternates("unix-timestamp", locale),
     openGraph: {
-    images: OG_IMAGES,
-      title: "Unix Timestamp Converter | Datetime.app",
-      description:
-        "Convert Unix timestamps to human-readable dates and back. See local time, UTC, ISO 8601, and relative time for any epoch value.",
+      images: OG_IMAGES,
+      title,
+      description,
       type: "website",
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   }
 }
@@ -113,8 +122,8 @@ export default async function UnixTimestampPage({
 
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://datetime.app" },
-          { name: "Unix Timestamp Converter", url: "https://datetime.app/unix-timestamp" },
+          { name: "Home", url: localeUrl(locale) },
+          { name: t("pageTitle"), url: localeUrl(locale, "unix-timestamp") },
         ]}
       />
       <div className="pb-[clamp(56px,8vw,96px)]" />

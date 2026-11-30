@@ -40,9 +40,20 @@ export function HomeSeoSections({ year, localePath }: { year: number; localePath
   ]
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "WebSite", name: "Datetime.app", url: "https://datetime.app" },
-          ],
+    "@type": "WebApplication",
+    name: "Datetime.app",
+    url: "https://datetime.app",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    description: "World clock, time zone converter, UTC clock, Unix timestamp converter, calendars, and public holiday schedules.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    publisher: {
+      "@id": "https://datetime.app/#organization",
+    },
   }
 
   return (

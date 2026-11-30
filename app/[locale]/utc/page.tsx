@@ -104,7 +104,7 @@ export default function UTCPage() {
   ]
 
   return (
-    <main className="flex min-h-screen flex-col bg-paper text-ink">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <PageIntro
         crumbs={[{ label: "Datetime.app", href: lp('/') }, { label: "UTC" }]}
         eyebrow="UTC / GMT+0"
@@ -183,6 +183,6 @@ export default function UTCPage() {
         isFullscreen={isFullscreen}
         onClose={() => setIsFullscreen(false)}
       />
-    </main>
+    </div>
   )
 }

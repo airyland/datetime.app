@@ -147,7 +147,7 @@ export default function TimezonePage({ params }: TimezonePageProps) {
   ]
 
   return (
-    <main>
+    <div>
       <PageIntro
         crumbs={[{ label: "Home", href: getLocalePath("/", locale) }, { label: timezoneName }]}
         eyebrow={timezoneConfig.abbreviation}
@@ -225,6 +225,6 @@ export default function TimezonePage({ params }: TimezonePageProps) {
         isFullscreen={isFullscreen}
         onClose={() => setIsFullscreen(false)}
       />
-    </main>
+    </div>
   )
 }

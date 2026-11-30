@@ -1,7 +1,6 @@
 import { Metadata } from "next"
 import { getTranslations } from 'next-intl/server'
-import { locales } from '@/i18n/request'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 
 interface LayoutProps {
   params: Promise<{ locale: string }>;
@@ -12,23 +11,8 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
   const params = await paramsPromise
   const locale = params.locale;
   const t = await getTranslations({ locale, namespace: 'utc' });
+  const canonicalUrl = localeUrl(locale, 'utc');
 
-  // Generate alternate language links for all supported locales
-  const languages = locales.reduce((acc, loc) => {
-    if (loc === 'en') {
-      acc[loc] = `https://datetime.app/utc`;
-    } else {
-      acc[loc] = `https://datetime.app/${loc}/utc`;
-    }
-    return acc;
-  }, {} as Record<string, string>);
-
-  // Generate canonical URL
-  const canonical = locale === 'en'
-    ? `https://datetime.app/utc`
-    : `https://datetime.app/${locale}/utc`;
-
-  // Try to get translated metadata or fallback to defaults
   let title: string;
   let description: string;
 
@@ -36,7 +20,6 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
     title = t('metaTitle');
     description = t('metaDescription');
   } catch {
-    // Fallback if translation keys don't exist yet
     title = t('title') + ' | Datetime.app';
     description = t('description');
   }
@@ -44,15 +27,19 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
   return {
     title,
     description,
-    alternates: {
-      canonical,
-      languages
-    },
+    alternates: pageAlternates('utc', locale),
     openGraph: {
-    images: OG_IMAGES,
+      images: OG_IMAGES,
       title,
       description,
       type: "website",
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   };
 }

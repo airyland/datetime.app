@@ -4,6 +4,7 @@ import { getLocalePath } from "@/lib/locale-utils"
 import AgeCalculatorClient from "./age-calculator-client"
 import { BreadcrumbJsonLd } from '@/components/breadcrumb-jsonld'
 import { getTranslations } from 'next-intl/server'
+import { localeUrl } from '@/lib/seo'
 
 export default async function AgeCalculator({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -95,7 +96,7 @@ export default async function AgeCalculator({ params }: { params: Promise<{ loca
           }),
         }}
       />
-      <BreadcrumbJsonLd items={[{ name: "Home", url: "https://datetime.app" }, { name: "Age Calculator", url: "https://datetime.app/age-calculator" }]} />
+      <BreadcrumbJsonLd items={[{ name: "Home", url: localeUrl(locale) }, { name: t('pageTitle'), url: localeUrl(locale, 'age-calculator') }]} />
     </>
   )
 }

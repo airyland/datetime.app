@@ -701,7 +701,7 @@ export default function CityPageClient({ city, locale }: CityPageProps) {
   } satisfies Record<Locale, string>
 
   return (
-    <main>
+    <div>
       <PageIntro
         wide
         crumbs={[{ label: "Home", href: getLocalePath('/', locale) }, { label: localizedCityName }]}
@@ -881,7 +881,7 @@ export default function CityPageClient({ city, locale }: CityPageProps) {
             <div className="flex items-baseline justify-between gap-3 px-6 pb-3.5 pt-[22px]">
               <h3 className={cardTitle}>{t('upcomingHolidays.title')}</h3>
               {holidayCountryCode && (
-                <Link href={getLocalePath(`/holidays/${holidayCountryCode.toLowerCase()}`, locale)} className="text-[13px] text-subtle transition-colors hover:text-ink" title={`${t('upcomingHolidays.title')} - ${localizedCountryName}`}>
+                <Link href={`/holidays/${holidayCountryCode.toLowerCase()}`} className="text-[13px] text-subtle transition-colors hover:text-ink" title={`${t('upcomingHolidays.title')} - ${localizedCountryName}`}>
                   {t('upcomingHolidays.all')} →
                 </Link>
               )}
@@ -1006,6 +1006,6 @@ export default function CityPageClient({ city, locale }: CityPageProps) {
           onClose={() => setIsFullscreen(false)}
         />
       )}
-    </main>
+    </div>
   );
 }

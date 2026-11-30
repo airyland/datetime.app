@@ -33,7 +33,7 @@ export default function CountdownPage() {
   const today = new Date()
   const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
   return (
-    <main>
+    <div>
       <PageIntro
         crumbs={[{ label: "Home", href: "/" }, { label: "Holidays", href: "/holidays" }, { label: "Countdowns" }]}
         eyebrow={`Holiday countdowns · ${base}`}
@@ -119,6 +119,6 @@ export default function CountdownPage() {
         }}
       />
       <div className="pb-[clamp(56px,8vw,96px)]" />
-    </main>
+    </div>
   )
 }

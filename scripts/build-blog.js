@@ -67,12 +67,12 @@ function markdownToHtml(markdown) {
   // Inline code
   html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
 
-  // Headers (shift levels: # becomes h2, ## becomes h3, etc.)
+  // Headers (preserve ## as h2, ### as h3, etc.; map # to h2 since page title is h1)
   html = html.replace(/^###### (.*?)$/gm, '<h6>$1</h6>');
-  html = html.replace(/^##### (.*?)$/gm, '<h6>$1</h6>');
-  html = html.replace(/^#### (.*?)$/gm, '<h5>$1</h5>');
-  html = html.replace(/^### (.*?)$/gm, '<h4>$1</h4>');
-  html = html.replace(/^## (.*?)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^##### (.*?)$/gm, '<h5>$1</h5>');
+  html = html.replace(/^#### (.*?)$/gm, '<h4>$1</h4>');
+  html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
   html = html.replace(/^# (.*?)$/gm, '<h2>$1</h2>');
 
   // Blockquotes
@@ -277,13 +277,15 @@ async function buildBlog() {
       title: frontmatter.title,
       description: excerpt,
       date: frontmatter.date,
-      author: frontmatter.author || 'Site Team',
+      updated: frontmatter.updated || undefined,
+      author: frontmatter.author || 'Datetime.app Editorial Team',
       tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : (frontmatter.tags ? [frontmatter.tags] : []),
       keywords: frontmatter.keywords || '',
       image: frontmatter.image || '/images/blog/default.jpg',
       readTime,
       featured: frontmatter.featured === 'true' || frontmatter.featured === true,
       published: frontmatter.published !== 'false' && frontmatter.published !== false,
+      noindex: frontmatter.noindex === 'true' || frontmatter.noindex === true,
       content: html
     });
   }
@@ -307,6 +309,7 @@ async function buildBlog() {
 }
 
 function generateRSSFeed(posts) {
+  const indexablePosts = posts.filter(p => p.published && !p.noindex);
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -314,7 +317,7 @@ function generateRSSFeed(posts) {
     <description>Expert insights on timezones, time management, and productivity</description>
     <link>https://datetime.app/blog</link>
     <atom:link href="https://datetime.app/blog/rss.xml" rel="self" type="application/rss+xml"/>
-    ${posts.filter(p => p.published).slice(0, 20).map(post => `
+    ${indexablePosts.slice(0, 20).map(post => `
     <item>
       <title>${escapeXml(post.title)}</title>
       <description>${escapeXml(post.description)}</description>
@@ -326,13 +329,19 @@ function generateRSSFeed(posts) {
 </rss>`;
 
   fs.writeFileSync(path.join(outputDir, 'rss.xml'), rss);
+  const publicBlogDir = path.join(process.cwd(), 'public', 'blog');
+  if (!fs.existsSync(publicBlogDir)) {
+    fs.mkdirSync(publicBlogDir, { recursive: true });
+  }
+  fs.writeFileSync(path.join(publicBlogDir, 'rss.xml'), rss);
   console.log('Generated RSS feed');
 }
 
 function generateSitemapEntries(posts) {
-  const entries = posts.filter(p => p.published).map(post => ({
+  const indexablePosts = posts.filter(p => p.published && !p.noindex);
+  const entries = indexablePosts.map(post => ({
     url: `/blog/${post.slug}`,
-    lastmod: post.date,
+    lastmod: post.updated || post.date,
     changefreq: 'monthly',
     priority: 0.7
   }));

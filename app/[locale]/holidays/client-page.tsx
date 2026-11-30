@@ -91,7 +91,7 @@ export default function HolidaysClientPage() {
         {filteredCountries.map((country: CountryInfo) => (
           <Link
             key={country.code}
-            href={`${getLocalePath(`/holidays/${country.code.toLowerCase()}`, locale)}?lang=${selectedLanguage}`}
+            href={`/holidays/${country.code.toLowerCase()}?lang=${selectedLanguage}`}
             className={cn(cardClass, "flex items-center justify-between gap-3 p-[18px] transition-colors hover:border-ink")}
           >
             <h3 className="m-0 min-w-0 text-base font-semibold tracking-[-0.01em]">{country.name}</h3>

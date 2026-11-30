@@ -37,14 +37,14 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   // English-only sections: no language choice
-  const englishOnly = /^(\/[a-z-]+)?\/countdown(\/|$)/.test(pathname)
+  const englishOnly = /^(\/[a-z-]+)?\/(countdown|holidays|blog|about|changelog|alarm)(\/|$)/.test(pathname)
   const year = new Date().getFullYear()
 
   const links = [
-    { href: "/utc", label: commonT('nav.utc'), title: commonT('links.titleUtc') },
-    { href: `/calendar/${year}`, label: `${commonT('nav.calendar')} ${year}`, title: commonT('links.titleCalendar', { year }) },
+    { href: getLocalePath("/utc", locale), label: commonT('nav.utc'), title: commonT('links.titleUtc') },
+    { href: getLocalePath(`/calendar/${year}`, locale), label: `${commonT('nav.calendar')} ${year}`, title: commonT('links.titleCalendar', { year }) },
     { href: "/holidays", label: commonT('nav.holidays'), title: commonT('links.titleHolidays') },
-    { href: "/iana-timezones", label: commonT('nav.timezones'), title: commonT('links.titleTimezones') },
+    { href: getLocalePath("/iana-timezones", locale), label: commonT('nav.timezones'), title: commonT('links.titleTimezones') },
     { href: "/blog", label: commonT('nav.blog'), title: "Read our blog" },
   ]
 
@@ -58,7 +58,7 @@ export default function Header() {
 
         <nav aria-label="Main" className="ml-8 hidden flex-1 items-center gap-8 text-sm font-medium md:flex">
           {links.map((l) => (
-            <Link key={l.href} href={getLocalePath(l.href, locale)} title={l.title} className="text-subtle transition-colors hover:text-ink">
+            <Link key={l.href} href={l.href} title={l.title} className="text-subtle transition-colors hover:text-ink">
               {l.label}
             </Link>
           ))}
@@ -83,7 +83,7 @@ export default function Header() {
             {links.map((l) => (
               <Link
                 key={l.href}
-                href={getLocalePath(l.href, locale)}
+                href={l.href}
                 title={l.title}
                 onClick={() => setMenuOpen(false)}
                 className="flex h-[46px] items-center justify-between border-b border-line text-[15px] font-medium text-ink last:border-b-0"

@@ -2,7 +2,7 @@
 title: The World's Weirdest Time Zones: Why Some Countries Use Half-Hour and 45-Minute Offsets
 description: Ever wondered why Nepal is UTC+5:45 or why India uses UTC+5:30? Here's the fascinating story behind the world's strangest time zones and the countries that refuse to follow the rules.
 date: 2025-12-24
-author: Site Team
+author: Datetime.app Editorial Team
 tags: [time zones, geography, travel]
 keywords: weird time zones, half hour time zone, UTC+5:45 Nepal, UTC+5:30 India, China one time zone, Chatham Islands, Lord Howe Island, fractional time zones
 image: /images/blog/weird-timezones.jpg

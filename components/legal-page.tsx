@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server"
 import { getLocalePath } from "@/lib/locale-utils"
-import { OG_IMAGES, TWITTER_IMAGES, pageAlternates } from "@/lib/seo"
+import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from "@/lib/seo"
 import { PageIntro, Section, Pill, monoLabel, h2Class } from "@/components/ds"
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld"
 
 const sectionKeys = {
   privacy: ["overview", "collect", "analytics", "cookies", "thirdParties", "rights", "changes", "contact"],
@@ -17,7 +18,8 @@ export async function legalMetadata(kind: "privacy" | "terms", locale: string) {
   const t = await getTranslations({ locale, namespace: "legal" })
   const title = t(`${kind}MetaTitle`)
   const description = t(`${kind}MetaDesc`)
-  return { title, description, alternates: pageAlternates(kind, locale), openGraph: { title, description, type: "website", images: OG_IMAGES }, twitter: { card: "summary_large_image", title, description, images: TWITTER_IMAGES } }
+  const canonicalUrl = localeUrl(locale, kind)
+  return { title, description, alternates: pageAlternates(kind, locale), openGraph: { title, description, type: "website", url: canonicalUrl, images: OG_IMAGES }, twitter: { card: "summary_large_image", title, description, images: TWITTER_IMAGES } }
 }
 
 export async function LegalPage({ kind, locale }: { kind: "privacy" | "terms"; locale: string }) {
@@ -28,7 +30,13 @@ export async function LegalPage({ kind, locale }: { kind: "privacy" | "terms"; l
   const paragraphs = (key: string) => ["p1", "p2"].filter((p) => t.has(`${sk}.${key}.${p}`))
 
   return (
-    <main>
+    <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: t("home"), url: localeUrl(locale) },
+          { name: t(kind), url: localeUrl(locale, kind) },
+        ]}
+      />
       <PageIntro
         crumbs={[{ label: t("home"), href: getLocalePath("/", locale) }, { label: t(kind) }]}
         eyebrow={t("lastUpdated", { date: formatDate(locale) })}
@@ -82,6 +90,6 @@ export async function LegalPage({ kind, locale }: { kind: "privacy" | "terms"; l
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   )
 }

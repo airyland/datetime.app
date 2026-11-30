@@ -97,7 +97,7 @@ export default async function CountdownDetail({ params }: Props) {
   const short = `${MONTHS[h.month].slice(0, 3)} ${h.day}, ${h.year}`
 
   return (
-    <main>
+    <div>
       <PageIntro
         crumbs={[{ label: "Home", href: "/" }, { label: "Holidays", href: "/holidays" }, { label: "Countdowns", href: "/countdown" }, { label: `${h.name} ${h.year}` }]}
         eyebrow={`Countdown · ${short}`}
@@ -271,6 +271,6 @@ export default async function CountdownDetail({ params }: Props) {
         }}
       />
       <div className="pb-[clamp(56px,8vw,96px)]" />
-    </main>
+    </div>
   )
 }

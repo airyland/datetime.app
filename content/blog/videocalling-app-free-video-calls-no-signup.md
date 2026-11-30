@@ -2,14 +2,15 @@
 title: Free Video Calling Without the Account Hassle - Why We Built Videocalling.app
 description: Tired of creating accounts just to make a video call? Here's a look at videocalling.app, a free video calling tool that works instantly in your browser with no registration required.
 date: 2025-12-24
-author: Site Team
+author: Datetime.app Editorial Team
 tags: [video calling, remote work, WebRTC, free tools]
 keywords: free video call no sign up, video calling without registration, browser video call, WebRTC video chat, peer to peer video call, videocalling.app
 image: /images/blog/videocalling-app.jpg
 slug: videocalling-app-free-video-calls-no-signup
 readTime: 5 min read
-featured: true
+featured: false
 published: true
+noindex: true
 ---
 
 You know that feeling. Someone says "let's hop on a quick call" and suddenly you're downloading an app, creating an account, verifying your email, and by the time you're ready the moment has passed.

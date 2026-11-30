@@ -5,8 +5,8 @@ import { PageIntro, Section, cardClass } from '@/components/ds'
 import { getLocalePath } from '@/lib/locale-utils'
 import { citiesData } from '../cities/[city]/metadata'
 import { getTranslations } from 'next-intl/server'
-import { pageAlternates } from '@/lib/seo'
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
+import { pageAlternates, localeUrl, OG_IMAGES, TWITTER_IMAGES } from '@/lib/seo'
+import { BreadcrumbJsonLd } from '@/components/breadcrumb-jsonld'
 
 export async function generateMetadata({
   params,
@@ -15,11 +15,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'timeDifference' })
+  const title = `${t('pageTitle')} | Datetime.app`
+  const description = t('subtitle')
+  const canonicalUrl = localeUrl(locale, 'time-difference')
   return {
     alternates: pageAlternates('time-difference', locale),
-    title: 'Time Difference Calculator | Compare Time Zones | Datetime.app',
-    description:
-      'Compare time differences between major cities worldwide. Find out the hours between New York and London, Tokyo and Los Angeles, and more.',
+    title,
+    description,
     keywords: [
       'time difference',
       'time zone calculator',
@@ -28,11 +30,17 @@ export async function generateMetadata({
       'world clock',
     ],
     openGraph: {
-    images: OG_IMAGES,
-      title: 'Time Difference Calculator | Compare Time Zones | Datetime.app',
-      description:
-        'Compare time differences between major cities worldwide.',
+      images: OG_IMAGES,
+      title,
+      description,
       type: 'website',
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: TWITTER_IMAGES,
     },
   }
 }
@@ -87,6 +95,12 @@ export default async function TimeDifferencePage({
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: localeUrl(locale) },
+          { name: t('pageTitle'), url: localeUrl(locale, 'time-difference') },
+        ]}
+      />
       <PageIntro
         crumbs={[{ label: 'Home', href: getLocalePath('/', locale) }, { label: t('pageTitle') }]}
         eyebrow={t('pageTitle')}
