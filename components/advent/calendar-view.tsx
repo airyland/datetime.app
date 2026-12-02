@@ -205,6 +205,17 @@ export function CalendarView({ slug, loc, locale }: { slug: string; loc: AdventL
     URL.revokeObjectURL(a.href)
   }
   const shareUrl = () => window.location.origin + getLocalePath(`/advent-calendar/${slug}`, locale)
+  const privUrl = () => `${shareUrl()}#k=${ownerToken(slug) ?? ""}`
+  const privBox = (btnCls: string) => (
+    <div className={s.privBox}>
+      <div className={s.kicker}>{mo.privLabel} <span className={s.privTag}>{mo.privTag}</span></div>
+      <input className={`${s.inp} ${s.privInp}`} readOnly aria-label={mo.privLabel} value={typeof window === "undefined" ? "" : privUrl()} onFocus={(e) => e.currentTarget.select()} />
+      <p style={{ margin: "6px 0 0", fontSize: 13 }}>{mo.privHelp}</p>
+      <div className={s.actions}>
+        <button type="button" className={`${s.btn} ${btnCls}`} onClick={() => copyText("o", privUrl())}>{copied2 === "o" ? u.copied : mo.copyPriv}</button>
+      </div>
+    </div>
+  )
   async function copyText(key: string, v: string) {
     try {
       await navigator.clipboard.writeText(v)
@@ -246,6 +257,7 @@ export function CalendarView({ slug, loc, locale }: { slug: string; loc: AdventL
             <>
               <div className={s.calTop}>
                 <div>
+                  {cal.owner && <div className={s.pill}>👑 {mo.ownerBadge}</div>}
                   <h1 className={s.hd}>{fill(u.calTitle, { name: cal.name })}</h1>
                   <p>{u.calSub}</p>
                 </div>
@@ -271,11 +283,7 @@ export function CalendarView({ slug, loc, locale }: { slug: string; loc: AdventL
                     <button type="button" className={`${s.btn} ${s.btnDark}`} onClick={() => copyText("m", fill(sh.msg, { url: shareUrl() }))}>{copied2 === "m" ? u.copied : sh.copyMsg}</button>
                     {typeof navigator !== "undefined" && "share" in navigator && <button type="button" className={`${s.btn} ${s.btnDark}`} onClick={nativeShare}>{sh.native}</button>}
                   </div>
-                  <div className={s.kicker} style={{ marginTop: 20 }}>{sh.priv}</div>
-                  <p style={{ margin: "6px 0 0", fontSize: 14 }}>{sh.privWarn}</p>
-                  <div className={s.actions}>
-                    <button type="button" className={s.linkBtn} onClick={() => copyText("o", `${shareUrl()}#k=${ownerToken(slug)}`)}>{copied2 === "o" ? u.copied : u.copy}</button>
-                  </div>
+                  {privBox(s.btnDark)}
                   <ol className={s.list} style={{ fontSize: 15, lineHeight: 1.7 }}>{sh.next.map((x) => <li key={x}>{x}</li>)}</ol>
                   <div className={s.actions}><button type="button" className={s.linkBtn} onClick={() => setFresh(false)}>{sh.dismiss}</button></div>
                 </div>
@@ -292,6 +300,7 @@ export function CalendarView({ slug, loc, locale }: { slug: string; loc: AdventL
                   </div>
                   {manage && (
                     <div style={{ marginTop: 16, display: "grid", gap: 10 }}>
+                      {privBox(s.btnO)}
                       <label htmlFor="adv-nm">{mo.manageName}</label>
                       <input id="adv-nm" className={s.inp} maxLength={40} value={newName} onChange={(e) => setNewName(e.target.value)} />
                       <label>{mo.manageTheme}</label>

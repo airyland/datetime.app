@@ -126,6 +126,11 @@
 .okDark{margin-top:10px;font-size:14px;color:#1F5C46}
 .ownerBar{margin-top:20px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:14px 16px;font-size:14px;line-height:1.6;color:#E6F0EA}
 .ownerBar strong{color:#fff}
+.privBox{margin-top:20px;padding:14px;border-radius:12px;border:1.5px dashed #C9372C;background:rgba(201,55,44,.06)}
+.ownerBar .privBox{margin-top:0;background:rgba(201,55,44,.14);border-color:#FF8A80}
+.ownerBar .privBox .kicker{color:#FFD9D4}
+.privTag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#C9372C;color:#fff;font-size:11px;letter-spacing:.04em}
+.privInp{margin-top:8px;width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
 .ownerBar .btn{min-height:40px;padding:0 14px;font-size:14px;margin:8px 8px 0 0}
 .status{padding:60px 0;text-align:center;color:#E6F0EA}
 @media (max-width:640px){.hero{padding:20px 0 12px}.doors{gap:8px}.create{padding:22px}}
