@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Footer } from "@/components/footer"
 import { LiveFavicon } from "@/components/live-favicon"
 import Header from "@/components/header"
+import { AdventBanner } from "@/components/advent/advent-banner"
 import { Analytics } from "@/components/analytics"
 import { TrackerScript } from "@/components/tracker-script"
 import { LanguageSuggestionModal } from "@/components/language-suggestion-modal"
@@ -146,6 +147,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <LiveFavicon />
+            <AdventBanner />
             <Header />
             <main>
               {children}

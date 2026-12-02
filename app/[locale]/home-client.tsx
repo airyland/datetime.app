@@ -16,12 +16,6 @@ import spacetime from 'spacetime'
 import { getLocalePath } from '@/lib/locale-utils'
 import Link from 'next/link'
 
-const ADVENT_BANNER: Record<string, { title: string; sub: string; cta: string }> = {
-  en: { title: 'Advent Calendar for Friends 2026', sub: 'Make a free 24-door calendar. Friends seal a note behind each door, and it opens on its day.', cta: 'Make yours' },
-  ja: { title: '友だちとアドベントカレンダー 2026', sub: '24 の扉のカレンダーを無料で作成。友だちが封印したメッセージが、その日に開きます。', cta: '作ってみる' },
-  ko: { title: '친구들과 어드벤트 캘린더 2026', sub: '24개의 문이 있는 캘린더를 무료로 만드세요. 친구의 쪽지가 그날 열립니다.', cta: '만들어 보기' },
-}
-
 // Small pill used for DST markers
 const DSTTag = ({ text }: { text: string }) => (
   <span className="rounded-full border border-line2 px-[7px] py-px font-mono text-[11px] tracking-[.06em]">{text}</span>
@@ -177,11 +171,6 @@ export default function Home({ initialTime }: { initialTime: number }) {
   const citiesT = useTranslations('cities')
 
   const currentLocale = useLocale()
-  // Advent banner runs until the end of Christmas Day 2026 (UTC); checked on the client so a static build never serves it stale.
-  const [showAdvent, setShowAdvent] = useState(true)
-  useEffect(() => {
-    if (Date.now() >= Date.UTC(2026, 11, 26)) setShowAdvent(false)
-  }, [])
 
   // Helper function to generate locale-aware paths
   const localePath = (path: string) => getLocalePath(path, currentLocale)
@@ -583,27 +572,6 @@ export default function Home({ initialTime }: { initialTime: number }) {
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       {/* ============ Hero ============ */}
       <Section top="clamp(20px,4vw,44px)">
-        {showAdvent && !currentLocale.startsWith('zh') && (() => {
-          const c = ADVENT_BANNER[currentLocale] || ADVENT_BANNER.en
-          return (
-            <Link
-              href={getLocalePath('/advent-calendar', currentLocale)}
-              className="group mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-[14px] border border-[#F2C14E]/60 bg-[#0F2A22] px-5 py-4 text-[#FFF6E5] no-underline transition-transform hover:-translate-y-0.5"
-            >
-              <span className="flex min-w-0 items-center gap-3.5">
-                <span aria-hidden="true" className="text-[28px] leading-none">🎄</span>
-                <span className="min-w-0">
-                  <span className="block text-[17px] font-semibold leading-tight">{c.title}</span>
-                  <span className="mt-1 block text-[13.5px] leading-snug text-[#BFD6CA]">{c.sub}</span>
-                </span>
-              </span>
-              <span className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[#F2C14E] px-5 text-[14px] font-semibold text-[#2A1D00] group-hover:bg-[#FFD978]">
-                {c.cta}
-                <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2.2} />
-              </span>
-            </Link>
-          )
-        })()}
         <div className="flex flex-wrap items-start justify-between gap-5">
           <h1 className="m-0 max-w-[520px] text-[clamp(22px,2.4vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em]">
             <span className="block">{titleParts[0]}</span>
