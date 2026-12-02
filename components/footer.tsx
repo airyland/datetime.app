@@ -110,6 +110,7 @@ export function Footer() {
               <li><Link className={link} href={getLocalizedPath(`/calendar/${year}`)} title={t('links.titleCalendar', { year })}>{t('nav.calendar')} {year}</Link></li>
               <li><Link className={link} href="/holidays" title={t('links.titleHolidays')}>{t('nav.holidays')}</Link></li>
               <li><Link className={link} href="/countdown" title="Holiday countdowns">Countdown</Link></li>
+              <li><Link className={link} href={getLocalizedPath("/advent-calendar")} title="Advent Calendar for Friends 2026">Advent calendar</Link></li>
               <li><Link className={link} href={getLocalizedPath("/iana-timezones")} title={t('links.titleTimezones')}>{t('nav.timezones')}</Link></li>
               <li><Link className={link} href="/blog" title="Datetime.app Blog">{t('nav.blog')}</Link></li>
             </ul>

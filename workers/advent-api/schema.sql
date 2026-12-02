@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS calendars (
+  slug TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  theme TEXT NOT NULL DEFAULT 'pine',
+  lang TEXT NOT NULL DEFAULT 'en',
+  tz TEXT NOT NULL DEFAULT 'UTC',
+  year INTEGER NOT NULL DEFAULT 2026,
+  owner_hash TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS doors (
+  slug TEXT NOT NULL,
+  n INTEGER NOT NULL,
+  author TEXT NOT NULL,
+  message TEXT NOT NULL,
+  edit_hash TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (slug, n),
+  FOREIGN KEY (slug) REFERENCES calendars(slug) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS hits (
+  key TEXT NOT NULL,
+  bucket INTEGER NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (key, bucket)
+);

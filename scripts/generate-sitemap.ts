@@ -127,6 +127,11 @@ function generateURLs(): SitemapURL[] {
     }
   }
 
+  // Advent calendar landing page (4 languages)
+  for (const l of ['en', 'zh-hans', 'ja', 'ko']) {
+    urls.push({ loc: getLocalizedURL(l, 'advent-calendar'), lastmod: BUILD_DATE, changefreq: 'weekly', priority: '0.8' });
+  }
+
   // English-only static pages
   for (const page of englishOnlyPages) {
     urls.push({

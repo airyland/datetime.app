@@ -31,3 +31,7 @@ next-env.d.ts
 # markdown files (except README)
 *.md
 !README.md
+
+# advent worker
+workers/*/node_modules
+workers/*/.wrangler

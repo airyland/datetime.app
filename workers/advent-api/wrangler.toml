@@ -1,0 +1,12 @@
+name = "datetime-advent-api"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+routes = [{ pattern = "advent-api.datetime.app", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://datetime.app,http://localhost:3000,http://localhost:3100,https://www.datetime.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "datetime-advent"
+database_id = "fdaec579-85d1-472e-b17e-1e3e85831746"

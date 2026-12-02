@@ -1,0 +1,10 @@
+{
+  "name": "datetime-advent-api",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 execute datetime-advent --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute datetime-advent --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  }
+}
