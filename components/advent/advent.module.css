@@ -1,6 +1,6 @@
 .root{--pine:#0F2A22;--pine2:#0A1F19;--pine3:#24604B;--cream:#FFF8EC;--gold:#F2C14E;--red:#B3261E;--red2:#7E1A15;--ink:#1B1A17;--mute:#4B4A45;
   background:var(--cream);color:var(--ink);font-family:var(--font-geist-sans),'PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Noto Sans SC','Noto Sans JP','Noto Sans KR',system-ui,sans-serif}
-.root a{color:inherit}
+.root :where(a){color:inherit}
 .hd{font-family:var(--font-fraunces),Georgia,'PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Noto Sans SC','Noto Sans JP','Noto Sans KR',serif;font-weight:700;letter-spacing:-.01em}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box}
 .band{position:relative;overflow:hidden;color:#FFF6E5;background:radial-gradient(900px 480px at 78% 12%,#24604B 0%,rgba(36,96,75,0) 70%),linear-gradient(180deg,#0F2A22,#0A1F19)}
