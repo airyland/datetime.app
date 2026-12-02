@@ -1,0 +1,78 @@
+// Second batch of bespoke landmark icons (same style/helpers as icons.mjs).
+const INK = "#101114", ACC = "#CF3416"
+const P = (d, x = "") => `<path d="${d}" ${x}/>`
+const W = (d) => P(d, 'fill="#fff"')
+const C = (d, x = "") => P(d, `stroke="${ACC}" ${x}`)
+const CW = (d) => P(d, `fill="#fff" stroke="${ACC}"`)
+const T = (d) => P(d, 'stroke-width="1.5"')
+const G = (x1 = 10, x2 = 110) => P(`M${x1} 108H${x2}`)
+const disc = (cx, cy, r, op = 0.1) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${ACC}" fill-opacity="${op}" stroke="none"/>`
+const sun = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${ACC}" fill-opacity=".09" stroke="${ACC}" stroke-width="1.8"/>`
+const circ = (cx, cy, r, f = "#fff", s = INK) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${s}"/>`
+const tint = disc(60, 60, 50, 0.09)
+const j = (...a) => a.join("")
+// onion/pointed dome with finial
+const dome = (cx, w, base, h) => j(W(`M${cx - w} ${base}Q${cx - w} ${base - h} ${cx} ${base - h - 6}Q${cx + w} ${base - h} ${cx + w} ${base}Z`), C(`M${cx} ${base - h - 6}V${base - h - 16}`))
+const minaret = (x, top) => j(W(`M${x - 4} 108V${top + 10}H${x + 4}V108Z`), W(`M${x - 6} ${top + 10}H${x + 6}L${x} ${top - 6}Z`))
+
+export const EXTRA = {
+  vancouver: ["Mountains and sea", [tint, W("M8 96L44 40L62 66L78 46L112 96Z"), C("M38 50L44 40L50 50L44 54ZM74 54L78 46L84 54"), P("M8 108H112"), T("M20 102H50M66 102H100")].join("")],
+  houston: ["Space rocket", [tint, W("M60 12Q74 34 72 70H48Q46 34 60 12Z"), circ(60, 44, 6, "#fff", ACC), W("M48 58L34 82L48 78ZM72 58L86 82L72 78Z"), C("M54 70V84M60 70V92M66 70V84"), P("M30 108H90")].join("")],
+  miami: ["Art deco hotel and sun", [sun(84, 34, 14), W("M20 108V50H66V108Z"), W("M26 50V38H60V50Z"), T("M20 64H66M20 80H66M20 94H66M34 50V108M52 50V108"), C("M43 38V22"), P("M10 108H110"), P("M88 108Q86 84 92 66"), W("M92 66Q80 62 74 70Q84 66 92 66Z"), W("M92 66Q104 62 108 72Q98 66 92 66Z")].join("")],
+  atlanta: ["Georgia peach", [tint, W("M60 100C28 100 22 66 38 50C46 42 56 44 60 50C64 44 74 42 82 50C98 66 92 100 60 100Z"), P("M60 50Q58 74 62 96"), C("M60 48Q60 32 64 24"), W("M64 30Q82 24 90 34Q76 40 64 30Z")].join("")],
+  boston: ["Bunker Hill Monument", [tint, W("M40 108V98H80V108Z"), W("M48 98L53 26H67L72 98Z"), C("M53 26L60 12L67 26Z"), T("M52 70H68M50 84H70"), P("M30 108H90")].join("")],
+  vienna: ["Riesenrad Ferris wheel", [tint, circ(60, 54, 38, "none"), circ(60, 54, 4), ...[0, 45, 90, 135].map((a) => P(`M60 54L${60 + 38 * Math.cos((a * Math.PI) / 180)} ${54 + 38 * Math.sin((a * Math.PI) / 180)}M60 54L${60 - 38 * Math.cos((a * Math.PI) / 180)} ${54 - 38 * Math.sin((a * Math.PI) / 180)}`, 'stroke-width="1.5"')), circ(60, 16, 4, "#fff", ACC), circ(98, 54, 4, "#fff", ACC), circ(60, 92, 4, "#fff", ACC), circ(22, 54, 4, "#fff", ACC), P("M60 54L40 108M60 54L80 108"), P("M30 108H90")].join("")],
+  brussels: ["Atomium", [tint, P("M60 24L28 70M60 24L92 70M28 70H92M60 24V94M28 70L60 94L92 70"), circ(60, 24, 12), circ(28, 70, 12), circ(92, 70, 12), circ(60, 94, 12, "#fff", ACC), circ(60, 56, 7)].join("")],
+  zurich: ["Grossmünster twin towers", [tint, W("M30 108V54H90V108Z"), W("M34 54V30H52V54Z"), W("M68 54V30H86V54Z"), C("M34 30Q43 8 52 30M68 30Q77 8 86 30"), P("M44 108V86Q60 70 76 86V108"), T("M52 40V48M78 40V48"), P("M20 108H100")].join("")],
+  stockholm: ["City Hall tower with three crowns", [tint, W("M42 108V52H78V108Z"), W("M50 52V32H70V52Z"), C("M50 32L60 14L70 32Z"), circ(60, 12, 3, ACC, ACC), T("M42 70H78M42 88H78M54 108V92Q60 84 66 92V108"), P("M24 108H96")].join("")],
+  kolkata: ["Howrah Bridge", [tint, W("M24 24H32V98H24ZM88 24H96V98H88Z"), P("M20 90H100"), P("M24 28L60 56L96 28M24 28Q60 60 96 28", ""), C("M28 30L60 50L92 30"), T("M44 53V90M60 56V90M76 53V90"), P("M10 100Q60 108 110 100"), T("M10 108H110")].join("")],
+  melbourne: ["Melbourne tram", [tint, W("M24 36H96V88H24Z"), T("M24 70H96"), W("M32 44H50V62H32ZM54 44H72V62H54ZM76 44H90V62H76Z"), C("M60 36V16M44 16H76"), circ(40, 96, 6), circ(80, 96, 6), P("M10 108H110")].join("")],
+  perth: ["Black swan", [tint, `<path d="M84 74Q106 62 92 44Q80 30 90 22" stroke-width="6"/>`, `<path d="M20 80Q34 102 70 100Q96 96 98 74Q80 84 64 76Q44 70 20 80Z" fill="${INK}"/>`, `<circle cx="91" cy="20" r="5" fill="${INK}"/>`, C("M95 20L104 24", 'stroke-width="3"'), P("M12 108Q36 102 60 108T108 108")].join("")],
+  "sao-paulo": ["Estaiada Bridge X-mast", [tint, W("M54 16L60 40L66 16L72 16L62 56V98H58V56L48 16Z"), C("M60 40L20 92M60 40L100 92M60 52L30 94M60 52L90 94"), P("M10 96H110"), P("M10 108H110")].join("")],
+  bogota: ["Monserrate church on hill", [tint, W("M6 108Q36 54 60 54Q86 54 114 108Z"), W("M48 54V38H72V54Z"), C("M60 38V22M54 28H66"), P("M54 54V46H66V54"), T("M20 96Q60 70 100 96")].join("")],
+  santiago: ["Andes and Gran Torre", [tint, W("M6 96L36 44L52 70L70 36L114 96Z"), C("M30 54L36 44L42 54ZM64 48L70 36L76 48"), W("M86 108V50H98V108Z"), T("M86 64H98M86 80H98"), P("M6 108H114")].join("")],
+  johannesburg: ["Gold mine headframe", [tint, P("M44 108L60 24L76 108"), T("M50 80H70M54 56H66"), circ(60, 24, 8), circ(40, 40, 8), P("M60 24L40 40"), W("M20 108V92H100V108Z"), `<rect x="76" y="84" width="14" height="8" fill="${ACC}" fill-opacity=".2" stroke="${ACC}"/>`].join("")],
+  nairobi: ["Giraffe", [tint, W("M46 108L50 70H70L74 108"), W("M52 70L56 30H66L68 70Z"), W("M54 30Q54 18 64 20L82 26Q86 30 80 32L66 32Z"), P("M58 22L56 14M64 20L66 12"), circ(70, 26, 1.6, INK, INK), `<path d="M58 40H64M60 52H66M58 62H64" stroke="${ACC}" stroke-width="3.5"/>`, P("M70 70Q82 76 88 90"), P("M20 108H100")].join("")],
+  doha: ["Dhow and skyline", [tint, W("M16 82H104Q96 100 76 100H44Q26 100 16 82Z"), P("M60 82V28M60 28Q88 40 92 74H60"), C("M60 28Q36 44 32 74H60"), P("M10 108Q35 102 60 108T110 108")].join("")],
+  philadelphia: ["Liberty Bell", [tint, W("M60 18Q86 22 90 70L98 88H22L30 70Q34 22 60 18Z"), C("M34 52Q60 46 86 52"), P("M44 24L60 14L76 24"), circ(60, 98, 7), C("M52 66L74 100", ""), P("M60 90V98")].join("")],
+  dallas: ["Reunion Tower", [tint, W("M57 108L58.5 54H61.5L63 108Z"), circ(60, 38, 16), T("M44 38H76M46 28Q60 34 74 28M46 48Q60 42 74 48"), C("M60 22V8"), P("M44 108H76")].join("")],
+  phoenix: ["Saguaro cactus", [sun(88, 30, 12), W("M52 108V32Q52 20 60 20Q68 20 68 32V108Z"), P("M52 66H40Q32 66 32 56V46Q32 40 38 40Q44 40 44 46V58H52"), P("M68 78H80Q88 78 88 68V58Q88 52 82 52Q76 52 76 58V70H68"), T("M60 30V100M56 40V90M64 40V90"), P("M20 108H100")].join("")],
+  honolulu: ["Surf wave", [sun(86, 30, 12), W("M10 80Q30 30 70 40Q96 48 98 80Q80 70 62 74Q44 78 10 80Z"), C("M70 40Q60 52 66 62"), P("M10 96Q30 88 50 96T90 96T110 96"), P("M16 108H104")].join("")],
+  calgary: ["Cowboy hat", [tint, W("M34 70Q32 40 48 44Q60 52 72 44Q88 40 86 70Z"), W("M10 76Q34 62 34 70H86Q86 62 110 76Q92 94 60 94Q28 94 10 76Z"), C("M35 70Q60 76 85 70"), P("M10 108H110")].join("")],
+  ottawa: ["Peace Tower, Parliament", [tint, W("M24 108V70H96V108Z"), W("M50 70V34H70V70Z"), C("M50 34L60 12L70 34Z"), circ(60, 48, 5), T("M24 82H96M36 70V108M84 70V108"), P("M14 108H106")].join("")],
+  dublin: ["Celtic harp", [tint, P("M32 100V30Q32 18 46 20Q80 26 84 60Q86 76 74 90"), W("M32 100H74V90Q86 76 84 60Q80 26 46 20"), ...[0, 1, 2, 3, 4, 5].map((i) => C(`M${42 + i * 7} ${30 + i * 3}V${88 - i * 2}`, 'stroke-width="1.4"')), P("M26 108H84")].join("")],
+  warsaw: ["Palace of Culture and Science", [tint, W("M34 108V70H86V108Z"), W("M46 70V50H74V70Z"), W("M52 50V36H68V50Z"), W("M56 36V26H64V36Z"), C("M60 26V8"), W("M28 96V82H34V96ZM86 96V82H92V96Z"), T("M44 78V108M60 78V108M76 78V108"), P("M20 108H100")].join("")],
+  oslo: ["Opera House slope", [tint, W("M10 98L38 94L100 54V98Z"), P("M38 94L100 54"), T("M10 98H100M46 90V98M60 82V98M74 72V98M88 62V98"), C("M10 106Q34 100 60 106T110 106")].join("")],
+  helsinki: ["Helsinki Cathedral", [tint, W("M28 108V62H92V108Z"), W("M44 62Q44 36 60 32Q76 36 76 62Z"), C("M60 32V16M54 22H66"), W("M30 62Q30 52 36 48Q42 52 42 62ZM78 62Q78 52 84 48Q90 52 90 62Z"), T("M40 108V76M52 108V76M68 108V76M80 108V76"), P("M18 108H102")].join("")],
+  kyiv: ["Saint Sophia golden domes", [tint, W("M30 108V70H90V108Z"), dome(60, 14, 70, 20), dome(36, 9, 70, 12), dome(84, 9, 70, 12), T("M42 70V108M54 70V108M66 70V108M78 70V108"), P("M20 108H100")].join("")],
+  bucharest: ["Palace of Parliament", [tint, W("M12 108V72H108V108Z"), W("M34 72V56H86V72Z"), W("M48 56V44H72V56Z"), dome(60, 8, 44, 8), T("M12 84H108M12 96H108M26 72V108M42 72V108M60 72V108M78 72V108M94 72V108")].join("")],
+  reykjavik: ["Hallgrímskirkja", [tint, W("M50 108V50H70V108Z"), W("M52 50V30H68V50Z"), C("M60 30V10"), W("M20 108V80L36 92V108ZM100 108V80L84 92V108Z"), W("M36 108V70L50 82V108ZM84 108V70L70 82V108Z"), P("M10 108H110")].join("")],
+  manchester: ["Manchester worker bee", [tint, W("M40 60Q40 44 60 44Q80 44 80 60V78Q80 94 60 94Q40 94 40 78Z"), `<path d="M42 62H78M40 74H80M44 86H76" stroke="${ACC}" stroke-width="5"/>`, W("M46 46Q26 18 46 22Q58 26 56 44ZM74 46Q94 18 74 22Q62 26 64 44Z"), P("M54 44Q50 34 46 30M66 44Q70 34 74 30"), P("M24 108H96")].join("")],
+  milan: ["Duomo di Milano spires", [tint, W("M26 108V64L60 50L94 64V108Z"), ...[34, 46, 60, 74, 86].map((x, i) => W(`M${x - 4} 64V${44 - (i === 2 ? 14 : 0)}L${x} ${28 - (i === 2 ? 14 : 0)}L${x + 4} ${44 - (i === 2 ? 14 : 0)}V64Z`)), C("M60 14V4"), T("M34 84H86M26 96H94M44 108V70M60 108V70M76 108V70"), P("M16 108H104")].join("")],
+  "saint-petersburg": ["Admiralty spire and ship", [tint, W("M24 108V80H96V108Z"), W("M50 80V54H70V80Z"), W("M54 54V44H66V54Z"), C("M60 44V10"), P("M52 24Q60 18 68 24L60 30Z", `fill="#fff" stroke="${ACC}"`), T("M24 92H96M36 80V108M84 80V108")].join("")],
+  jakarta: ["Monas national monument", [tint, W("M40 108V94H80V108Z"), W("M50 94L55 38H65L70 94Z"), W("M42 38H78V44H42Z"), `<path d="M60 36Q50 28 60 8Q70 28 60 36Z" fill="${ACC}" fill-opacity=".15" stroke="${ACC}"/>`, T("M54 60H66M52 76H68"), P("M24 108H96")].join("")],
+  manila: ["Philippine jeepney", [tint, W("M12 86V56Q12 46 22 46H84Q96 46 104 62L110 74V86Z"), W("M24 52H44V68H24ZM48 52H68V68H48ZM72 52H86L96 68H72Z"), C("M12 76H108"), circ(32, 90, 8), circ(88, 90, 8, "#fff", INK), P("M10 108H110")].join("")],
+  hanoi: ["One Pillar Pagoda", [tint, P("M60 108V76"), W("M32 76H88V68Q60 60 32 68Z"), W("M34 68Q60 52 86 68"), W("M44 62V46Q60 32 76 46V62Z"), C("M60 32V18"), T("M54 62V50M66 62V50"), P("M30 108H90"), C("M20 100Q40 94 60 100T100 100", "")].join("")],
+  "ho-chi-minh-city": ["Vietnamese conical hat", [tint, W("M12 82Q60 90 108 82Q84 24 60 20Q36 24 12 82Z"), C("M26 76Q60 88 94 76"), T("M32 58Q60 66 88 58M42 40Q60 46 78 40"), P("M44 90Q60 104 76 90")].join("")],
+  karachi: ["Mazar-e-Quaid", [tint, W("M24 108V66H96V108Z"), W("M40 66Q40 34 60 30Q80 34 80 66Z"), C("M60 30V16"), P("M30 108V84Q36 74 42 84V108M54 108V84Q60 74 66 84V108M78 108V84Q84 74 90 84V108"), P("M14 108H106")].join("")],
+  lahore: ["Badshahi Mosque", [tint, W("M20 108V70H100V108Z"), W("M40 70Q40 40 60 38Q80 40 80 70Z"), W("M22 70Q22 54 32 50Q42 54 42 70ZM78 70Q78 54 88 50Q98 54 98 70Z"), C("M60 38V24"), minaret(14, 50), minaret(106, 50), P("M10 108H110")].join("")],
+  islamabad: ["Faisal Mosque", [tint, W("M60 18L96 98H24Z"), P("M60 18L60 98", 'stroke-width="1.5"'), T("M42 62H78"), minaret(16, 40), minaret(104, 40), minaret(28, 58), minaret(92, 58), P("M8 108H112")].join("")],
+  dhaka: ["Cycle rickshaw", [tint, circ(36, 90, 14, "none"), circ(92, 90, 10, "none"), P("M36 90L52 60H78L92 90M52 60L58 90H36"), W("M54 58Q62 34 90 38L84 58Z"), P("M58 90L66 72H84"), C("M54 58H84"), P("M10 108H110")].join("")],
+  colombo: ["Lotus Tower", [tint, W("M57 108L59 66H61L63 108Z"), `<path d="M60 70Q40 64 42 44Q52 52 60 70ZM60 70Q80 64 78 44Q68 52 60 70Z" fill="#fff"/>`, W("M60 70Q48 56 52 34Q60 46 60 70Z"), W("M60 70Q72 56 68 34Q60 46 60 70Z"), C("M60 44V8"), P("M40 108H80")].join("")],
+  shenzhen: ["Ping An Finance Centre", [tint, W("M50 108L54 24L60 12L66 24L70 108Z"), T("M52 40H68M51 56H69M50.5 72H69.5M50 88H70"), W("M20 108V76H38V108ZM82 108V66H100V108Z"), P("M10 108H110")].join("")],
+  yangon: ["Shwedagon Pagoda", [tint, W("M34 108V94H86V108Z"), W("M42 94V84H78V94Z"), W("M48 84Q50 66 60 52Q70 66 72 84Z"), W("M54 56Q56 36 60 26Q64 36 66 56Z"), C("M60 26V10"), `<circle cx="60" cy="8" r="3" fill="${ACC}" stroke="none"/>`, W("M30 108V98L24 108ZM90 108V98L96 108Z"), P("M14 108H106")].join("")],
+  "phnom-penh": ["Silver Pagoda roofs", [tint, W("M24 108V80H96V108Z"), W("M16 80Q40 80 44 62Q60 66 76 62Q80 80 104 80Z"), W("M34 62Q50 60 54 44Q60 26 66 44Q70 60 86 62Z"), C("M60 26V10"), T("M44 108V90M60 108V90M76 108V90")].join("")],
+  hyderabad: ["Charminar", [tint, W("M24 108V56H96V108Z"), W("M30 56V38H42V56ZM78 56V38H90V56Z"), dome(36, 6, 38, 6), dome(84, 6, 38, 6), W("M22 56V26H30V56ZM90 56V26H98V56Z"), P("M44 108V80Q60 62 76 80V108"), T("M24 70H96"), P("M12 108H108")].join("")],
+  chennai: ["Kapaleeshwarar gopuram", [tint, W("M34 108V84H86V108Z"), W("M40 84V70H80V84Z"), W("M46 70V58H74V70Z"), W("M51 58V48H69V58Z"), W("M55 48V40H65V48Z"), C("M60 40V26"), P("M52 108V92H68V108"), P("M20 108H100")].join("")],
+  bangalore: ["Vidhana Soudha", [tint, W("M12 108V72H108V108Z"), W("M30 72V58H90V72Z"), W("M46 58V46H74V58Z"), dome(60, 8, 46, 10), T("M12 84H108M26 72V108M44 72V108M60 72V108M76 72V108M94 72V108")].join("")],
+  baku: ["Flame Towers", [tint, `<path d="M26 108Q22 64 40 24Q54 60 52 108Z" fill="#fff"/>`, `<path d="M52 108Q50 56 68 20Q84 56 80 108Z" fill="#fff" stroke="${ACC}"/>`, `<path d="M80 108Q78 70 92 40Q106 70 104 108Z" fill="#fff"/>`, T("M33 70H45M60 60H72M90 78H100"), P("M12 108H112")].join("")],
+  tbilisi: ["Bridge of Peace and Narikala", [tint, W("M10 108V70L30 60L50 70V108Z"), W("M54 108Q60 36 66 108Z"), P("M54 108Q60 36 66 108"), W("M72 82V68H78V82ZM84 82V64H90V82Z"), C("M12 96Q60 70 108 96"), P("M10 108H110")].join("")],
+  yerevan: ["Mount Ararat", [tint, W("M6 100L56 30L72 54L82 42L114 100Z"), C("M44 46L56 30L66 44L58 48L52 44Z"), C("M76 50L82 42L88 52"), T("M12 108H108M30 100V108")].join("")],
+  tehran: ["Azadi Tower", [tint, W("M28 108V70Q40 62 46 40Q60 26 74 40Q80 62 92 70V108Z"), P("M48 108V80Q60 60 72 80V108"), C("M48 60Q60 40 72 60"), T("M60 36V56M40 70H80"), P("M14 108H106")].join("")],
+  "abu-dhabi": ["Sheikh Zayed Mosque", [tint, W("M16 108V78H104V108Z"), W("M40 78Q40 52 60 48Q80 52 80 78Z"), dome(26, 10, 78, 10), dome(94, 10, 78, 10), C("M60 48V34"), minaret(8, 52), minaret(112, 52), P("M42 108V94Q60 82 78 94V108")].join("")],
+  canberra: ["Parliament House flagpole", [tint, W("M12 108Q60 56 108 108Z"), W("M30 108Q60 76 90 108Z"), C("M40 82L60 16L80 82", 'stroke-width="2"'), `<path d="M60 16V4" stroke="${ACC}"/>`, `<path d="M60 8L72 12L60 16Z" fill="${ACC}" stroke="none"/>`, P("M8 108H112")].join("")],
+  quito: ["Virgin of El Panecillo", [tint, W("M16 108Q44 74 60 74Q76 74 104 108Z"), W("M54 74V52Q54 44 60 44Q66 44 66 52V74Z"), circ(60, 36, 6), P("M44 54Q60 32 76 54"), C("M52 32Q60 20 68 32"), C("M60 24V16M56 20H64")].join("")],
+  brasilia: ["Cathedral of Brasília", [tint, ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => P(`M${28 + i * 9} 100Q${52 + i * 2} 60 60 30`)), P("M28 100Q40 108 60 108Q80 108 92 100"), P("M92 100Q68 60 60 30"), C("M60 30V12"), P("M22 108H98")].join("")],
+  accra: ["Independence Arch black star", [tint, W("M22 108V70Q60 24 98 70V108Z"), P("M42 108V80Q60 60 78 80V108"), `<path d="M60 36L64 46L75 46L66 53L70 63L60 57L50 63L54 53L45 46L56 46Z" fill="${ACC}" stroke="none"/>`, P("M14 108H106")].join("")],
+  "dar-es-salaam": ["Mount Kilimanjaro", [sun(88, 28, 11), W("M6 100L38 70L52 46L70 46L84 70L114 100Z"), C("M46 58L52 46H70L76 58L68 54L60 60L52 54Z"), T("M20 108H100"), P("M6 108H114")].join("")],
+}

@@ -59,6 +59,7 @@ export function PageIntro({
   description,
   right,
   wide,
+  icon,
 }: {
   crumbs?: Crumb[]
   eyebrow?: ReactNode
@@ -68,6 +69,8 @@ export function PageIntro({
   right?: ReactNode
   /** let long titles use up to 1100px before wrapping */
   wide?: boolean
+  /** decorative image shown to the left of the h1 (use a plain <img>) */
+  icon?: ReactNode
 }) {
   return (
     <Section top="clamp(18px,3vw,32px)">
@@ -79,7 +82,14 @@ export function PageIntro({
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className={cn("min-w-0", wide ? "max-w-[1100px]" : "max-w-[760px]")}>
           {eyebrow && <Eyebrow as={eyebrowAs}>{eyebrow}</Eyebrow>}
-          <h1 className="m-0 mt-3.5 text-[clamp(32px,4.6vw,60px)] font-medium leading-[1.04] tracking-[-0.04em] [overflow-wrap:anywhere]">{title}</h1>
+          {icon ? (
+            <div className="mt-3.5 flex items-center gap-[clamp(12px,1.6vw,20px)]">
+              <span className="flex-none [&>img]:block [&>img]:size-[clamp(48px,6vw,72px)]">{icon}</span>
+              <h1 className="m-0 min-w-0 flex-1 text-[clamp(32px,4.6vw,60px)] font-medium leading-[1.04] tracking-[-0.04em] [overflow-wrap:anywhere]">{title}</h1>
+            </div>
+          ) : (
+            <h1 className="m-0 mt-3.5 text-[clamp(32px,4.6vw,60px)] font-medium leading-[1.04] tracking-[-0.04em] [overflow-wrap:anywhere]">{title}</h1>
+          )}
           {description && <p className="m-0 mt-4 max-w-[60ch] text-[clamp(15px,1.4vw,17px)] leading-relaxed text-subtle">{description}</p>}
         </div>
         {right}

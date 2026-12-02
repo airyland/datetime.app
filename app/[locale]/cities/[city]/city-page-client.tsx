@@ -708,6 +708,10 @@ export default function CityPageClient({ city, locale }: CityPageProps) {
         eyebrow={`${localizedCountryName} · ${cityInfo.timezone}`}
         title={t('pageTitle', { cityName: localizedCityName, countryName: localizedCountryName })}
         description={t('timezoneLabel', { timezone: cityInfo.timezone })}
+        icon={
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/city-icons/${city}.svg`} width={72} height={72} alt={`${localizedCityName} icon`} />
+        }
       />
 
       {/* Live clock */}
@@ -991,6 +995,21 @@ export default function CityPageClient({ city, locale }: CityPageProps) {
               </Link>
             );
           })}
+        </div>
+      </Section>
+
+      {/* City banner (same artwork as the OG image) */}
+      <Section top="clamp(8px,2vw,24px)">
+        <div className="overflow-hidden rounded-2xl border border-line leading-[0]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/og/cities/${city}.png`}
+            width={1200}
+            height={630}
+            loading="lazy"
+            alt={`Current time in ${localizedCityName}, ${localizedCountryName}`}
+            className="block h-auto w-full"
+          />
         </div>
       </Section>
 

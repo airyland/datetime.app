@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { citiesData } from './metadata'
 import { getTranslations } from 'next-intl/server'
-import { OG_IMAGES, TWITTER_IMAGES, localeUrl, pageAlternates } from '@/lib/seo'
+import { SITE_URL, localeUrl, pageAlternates } from '@/lib/seo'
 
 interface LayoutProps {
   params: Promise<{ city: string; locale: string }>;
@@ -53,6 +53,8 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
 
   const path = `cities/${city}`
   const canonicalUrl = localeUrl(locale, path)
+  const ogUrl = `${SITE_URL}/og/cities/${city}.png`
+  const ogImages = [{ url: ogUrl, width: 1200, height: 630, alt: `Current time in ${cityInfo.name}, ${cityInfo.country}` }]
 
   return {
     title,
@@ -63,13 +65,13 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
       description,
       type: 'website',
       url: canonicalUrl,
-      images: OG_IMAGES,
+      images: ogImages,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: TWITTER_IMAGES,
+      images: [ogUrl],
     },
   };
 }
