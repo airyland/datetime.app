@@ -3,6 +3,7 @@ import { adventLocale } from "@/lib/advent/content"
 import { fraunces } from "@/components/advent/fonts"
 import s from "@/components/advent/advent.module.css"
 import { CalendarView } from "@/components/advent/calendar-view"
+import { AdventCredit } from "@/components/advent/credit"
 
 type P = { params: Promise<{ locale: string; slug: string }> }
 
@@ -16,6 +17,7 @@ export default async function AdventCalendarPage({ params }: P) {
   return (
     <div className={`${s.root} ${fraunces.variable}`}>
       <CalendarView slug={slug} loc={adventLocale(locale)} locale={locale} />
+      <AdventCredit loc={adventLocale(locale)} />
     </div>
   )
 }

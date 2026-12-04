@@ -134,3 +134,5 @@
 .ownerBar .btn{min-height:40px;padding:0 14px;font-size:14px;margin:8px 8px 0 0}
 .status{padding:60px 0;text-align:center;color:#E6F0EA}
 @media (max-width:640px){.hero{padding:20px 0 12px}.doors{gap:8px}.create{padding:22px}}
+.credit{margin:0;padding:20px 16px 32px;text-align:center;font-size:13px;line-height:1.6;color:var(--mute)}
+.credit a{text-decoration:underline;text-underline-offset:2px;font-weight:600}

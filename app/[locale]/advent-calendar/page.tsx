@@ -7,6 +7,7 @@ import { Lights, Snow, Star, Trees } from "@/components/advent/festive"
 import { DaysText, HeroPill } from "@/components/advent/hero-pill"
 import { Preview } from "@/components/advent/preview"
 import { CreateForm } from "@/components/advent/create-form"
+import { AdventCredit } from "@/components/advent/credit"
 import { getLocalePath } from "@/lib/locale-utils"
 import { localeUrl, OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo"
 
@@ -164,6 +165,7 @@ export default async function AdventPage({ params }: P) {
               <a className={s.btn} href="#create">{t.cta}</a>
             </div>
           </section>
+          <AdventCredit loc={loc} />
         </div>
       </main>
     </div>
