@@ -392,7 +392,11 @@
     "enterFullscreen": "Vollbild öffnen",
     "toggleTheme": "Design wechseln",
     "sun": {
-      "dayLength": "Tageslänge"
+      "dayLength": "Tageslänge",
+      "solarNoon": "Sonnenmittag",
+      "dawn": "Morgendämmerung",
+      "dusk": "Abenddämmerung",
+      "vsYesterday": "{delta} ggü. gestern"
     },
     "workingHours": {
       "title": "Arbeitszeiten",
@@ -402,7 +406,10 @@
     },
     "timeComparisonSection": {
       "title": "Zeitvergleich",
-      "unavailable": "Zeitvergleich ist derzeit nicht verfügbar."
+      "unavailable": "Zeitvergleich ist derzeit nicht verfügbar.",
+      "compareLink": "{cityA} & {cityB} vergleichen",
+      "overlapHours": "{hours} Std. Überschneidung",
+      "noOverlap": "Keine Überschneidung (9–18 Uhr)"
     },
     "upcomingHolidays": {
       "title": "Bevorstehende Feiertage",
@@ -418,14 +425,19 @@
     "faqQuestions": {
       "currentTime": "Wie spät ist es jetzt in {cityName}?",
       "utcDifference": "Wie groß ist der Zeitunterschied zwischen {cityName} und UTC?",
-      "daylightSaving": "Befolgt {cityName} die Sommerzeit?",
-      "timeComparison": "Wie verhält sich die Zeit in {cityName} im Vergleich zu anderen Großstädten?"
+      "daylightSaving": "Gibt es in {cityName} eine Sommerzeit?",
+      "timeComparison": "Wie verhält sich die Zeit in {cityName} im Vergleich zu anderen Großstädten?",
+      "sunriseSunset": "Wann sind heute Sonnenaufgang und Sonnenuntergang in {cityName}?"
     },
     "faqAnswers": {
       "currentTime": "Die aktuelle Ortszeit in {cityName}, {country} ist {currentTime}. {cityName} befindet sich in der Zeitzone {timezone}.",
       "utcDifference": "{cityName} folgt der Zeit {timezone}. Der aktuelle Versatz zu UTC beträgt {offset} Stunden.",
       "daylightSaving": "Dies hängt von den örtlichen Bestimmungen von {country} ab. Die aktuelle Zeit ist {currentTime}, die sich automatisch an die Sommerzeit anpasst, wenn zutreffend.",
-      "timeComparison": "So verhält sich die aktuelle Uhrzeit in {cityName} im Vergleich zu anderen Großstädten: {comparison}"
+      "timeComparison": "So verhält sich die aktuelle Uhrzeit in {cityName} im Vergleich zu anderen Großstädten: {comparison}",
+      "currentTimeStable": "{cityName}, {country} liegt in der Zeitzone {timezone} und nutzt aktuell {longName} ({abbr}, {offset}). Die Live-Uhr oben zeigt die sekundengenaue Ortszeit.",
+      "daylightSavingObserved": "Ja, in {cityName} gilt die Sommerzeit zwischen {standardAbbr} ({standardOffset}) und {dstAbbr} ({dstOffset}). Die nächste Zeitumstellung ist am {nextDate}.",
+      "daylightSavingNotObserved": "Nein, in {cityName} gibt es keine Sommerzeit. Es gilt ganzjährig {standardAbbr} ({standardOffset}).",
+      "sunriseSunset": "Heute geht die Sonne in {cityName} um {sunrise} auf, erreicht um {solarNoon} den Höchststand und geht um {sunset} unter (Tageslänge: {dayLength})."
     },
     "cityNames": {
       "new-york": "New York",
@@ -691,7 +703,58 @@
       "Ivory Coast": "Côte d’Ivoire"
     },
     "metaTitle": "Aktuelle Zeit in {cityName}, {countryName} | Datetime.app",
-    "metaDescription": "Aktuelle Ortszeit in {cityName}, {countryName} (Zeitzone {timezone})"
+    "metaDescription": "Aktuelle Ortszeit in {cityName}, {countryName} (Zeitzone {timezone})",
+    "citiesBreadcrumb": "Städte",
+    "metaDescriptionRich": "Aktuelle Ortszeit in {cityName}, {countryName} ({abbr}, {offset}). Live-Uhr mit Sommerzeit ({timezone}), Sonnenaufgang & -untergang, Feiertagen und Zeitverschiebung.",
+    "overview": {
+      "title": "Zeitübersicht",
+      "summaryWithDst": "{cityName}, {country} nutzt die Zeitzone {timezone} ({abbr}, {offset}). Hier gilt die Sommerzeit im Wechsel zwischen {standardAbbr} ({standardOffset}) und {dstAbbr} ({dstOffset}).",
+      "summaryNoDst": "{cityName}, {country} nutzt ganzjährig die Zeitzone {timezone} ({abbr}, {offset}) ohne Sommerzeitumstellung.",
+      "solarSentence": "Heute geht die Sonne in {cityName} um {sunrise} auf und um {sunset} unter ({dayLength} Tageslicht)."
+    },
+    "dst": {
+      "title": "Sommerzeit (DST)",
+      "observed": "Ja",
+      "notObserved": "Keine Sommerzeit",
+      "activeNow": "Sommerzeit aktiv",
+      "standardNow": "Normalzeit",
+      "standardTime": "Normalzeit",
+      "daylightTime": "Sommerzeit",
+      "nextChange": "Nächste Zeitumstellung",
+      "inDays": "in {days} Tagen",
+      "springForward": "Uhren werden 1 Stunde vorgestellt ({from} → {to})",
+      "fallBack": "Uhren werden 1 Stunde zurückgestellt ({from} → {to})",
+      "noDstNote": "{cityName} bleibt ganzjährig bei {offset} ({abbr}) ohne Zeitumstellung."
+    },
+    "related": {
+      "title": "Verwandte Städte",
+      "description": "Entdecken Sie Ortszeiten in nahegelegenen Städten sowie im selben Land und derselben Zeitzone.",
+      "sameCountry": "Weitere Städte in {country}",
+      "nearby": "Städte in der Nähe",
+      "sameTimezone": "Gleiche Zeitzone ({offset})",
+      "distanceKm": "{km} km",
+      "viewTimezone": "IANA-Zeitzone ansehen",
+      "otherLanguages": "Diese Seite in anderen Sprachen"
+    },
+    "directory": {
+      "metaTitle": "Weltstädte-Zeitverzeichnis — Aktuelle Ortszeit nach Region | Datetime.app",
+      "metaDescription": "Durchsuchen Sie aktuelle Ortszeiten, UTC-Offsets und Zeitzonen für {count} Großstädte weltweit.",
+      "eyebrow": "Weltuhr-Verzeichnis",
+      "title": "Weltstädte",
+      "description": "Aktuelle Ortszeit, Zeitzonen und Sommerzeitstatus für {count} Großstädte weltweit.",
+      "searchPlaceholder": "Städte, Länder oder Zeitzonen suchen...",
+      "allRegions": "Alle Regionen",
+      "citiesCount": "{count} Städte",
+      "noResults": "Keine passenden Städte gefunden.",
+      "regions": {
+        "North America": "Nordamerika",
+        "South America": "Südamerika",
+        "Europe": "Europa",
+        "Asia": "Asien",
+        "Africa": "Afrika",
+        "Oceania": "Ozeanien"
+      }
+    }
   },
   "languageSuggestion": {
     "title": "Sprachvorschlag",

@@ -520,16 +520,25 @@
       "currentTime": "{country} {cityName}의 현재 현지 시간은 {currentTime}입니다. {cityName}은 {timezone} 시간대에 위치해 있습니다.",
       "daylightSaving": "이는 {country}의 현지 규정에 따라 다릅니다. 현재 시간은 {currentTime}이며, 해당하는 경우 일광 절약 시간제가 자동으로 적용됩니다.",
       "utcDifference": "{cityName}은 {timezone} 시간을 따릅니다. 현재 UTC와의 시차는 {offset}시간입니다.",
-      "timeComparison": "{cityName}의 현재 시각과 다른 주요 도시들의 시각 비교는 다음과 같습니다: {comparison}"
+      "timeComparison": "{cityName}의 현재 시각과 다른 주요 도시들의 시각 비교는 다음과 같습니다: {comparison}",
+      "currentTimeStable": "{cityName}({country})의 시간대는 {timezone}이며, 현재 {longName}({abbr}, {offset})을 사용합니다. 상단 실시간 시계에서 초 단위 현지 시간을 확인하세요.",
+      "daylightSavingObserved": "예, {cityName}에서는 서머타임을 시행하며 {standardAbbr}({standardOffset})와 {dstAbbr}({dstOffset}) 사이를 전환합니다. 다음 변경일은 {nextDate}입니다.",
+      "daylightSavingNotObserved": "아니요, {cityName}에서는 서머타임을 시행하지 않으며 연중 {standardAbbr}({standardOffset})를 유지합니다.",
+      "sunriseSunset": "오늘 {cityName}의 일출은 {sunrise}, 태양 남중은 {solarNoon}, 일몰은 {sunset}이며 총 낮 길이는 {dayLength}입니다."
     },
     "faqQuestions": {
       "currentTime": "{cityName}의 현재 시간은 몇 시입니까?",
-      "daylightSaving": "{cityName}은 일광 절약 시간제를 적용합니까?",
+      "daylightSaving": "{cityName}에서는 서머타임(일광절약시간제)을 시행합니까?",
       "utcDifference": "{cityName}과 UTC 간의 시간 차이는 얼마입니까?",
-      "timeComparison": "{cityName}의 시간은 다른 주요 도시와 어떻게 비교됩니까?"
+      "timeComparison": "{cityName}의 시간은 다른 주요 도시와 어떻게 비교됩니까?",
+      "sunriseSunset": "오늘 {cityName}의 일출과 일몰 시간은 몇 시입니까?"
     },
     "sun": {
-      "dayLength": "낮의 길이"
+      "dayLength": "낮의 길이",
+      "solarNoon": "태양 남중",
+      "dawn": "여명",
+      "dusk": "황혼",
+      "vsYesterday": "어제 대비 {delta}"
     },
     "workingHours": {
       "title": "근무 시간",
@@ -539,7 +548,10 @@
     },
     "timeComparisonSection": {
       "title": "시간 비교",
-      "unavailable": "시간 비교 정보를 현재 사용할 수 없습니다."
+      "unavailable": "시간 비교 정보를 현재 사용할 수 없습니다.",
+      "compareLink": "{cityA} & {cityB} 비교",
+      "overlapHours": "근무 시간 {hours}시간 겹침",
+      "noOverlap": "9–18시 겹침 없음"
     },
     "upcomingHolidays": {
       "title": "다가오는 공휴일",
@@ -562,7 +574,58 @@
     "unixTimestamp": "Unix 타임스탬프",
     "utcTime": "UTC 시간",
     "metaTitle": "{countryName} {cityName}의 현재 시간 | Datetime.app",
-    "metaDescription": "{countryName} {cityName}의 현재 현지 시간 ({timezone} 시간대)"
+    "metaDescription": "{countryName} {cityName}의 현재 현지 시간 ({timezone} 시간대)",
+    "citiesBreadcrumb": "세계 도시",
+    "metaDescriptionRich": "{cityName}({countryName})의 현재 현지 시간({abbr}, {offset}). 실시간 시계, {timezone} 서머타임 여부, 일출·일몰, 공휴일 및 주요 도시 시차를 확인하세요.",
+    "overview": {
+      "title": "시간 개요",
+      "summaryWithDst": "{cityName}({country})의 시간대는 {timezone}({abbr}, {offset})입니다. 서머타임을 시행하며 표준시 {standardAbbr}({standardOffset})와 서머타임 {dstAbbr}({dstOffset}) 사이를 전환합니다.",
+      "summaryNoDst": "{cityName}({country})의 시간대는 연중 {timezone}({abbr}, {offset})이며, 서머타임을 시행하지 않습니다.",
+      "solarSentence": "오늘 {cityName}의 일출은 {sunrise}, 일몰은 {sunset}이며 낮 길이는 {dayLength}입니다."
+    },
+    "dst": {
+      "title": "서머타임(일광절약시간)",
+      "observed": "시행함",
+      "notObserved": "시행 안 함",
+      "activeNow": "서머타임 적용 중",
+      "standardNow": "표준시 적용 중",
+      "standardTime": "표준시",
+      "daylightTime": "서머타임",
+      "nextChange": "다음 시간 변경",
+      "inDays": "{days}일 후",
+      "springForward": "시계를 1시간 앞당김 ({from} → {to})",
+      "fallBack": "시계를 1시간 되돌림 ({from} → {to})",
+      "noDstNote": "{cityName}에서는 시간 변경 없이 연중 {offset}({abbr})을 유지합니다."
+    },
+    "related": {
+      "title": "관련 도시",
+      "description": "같은 국가, 인근 지역 및 같은 시간대의 도시 시간을 확인하세요.",
+      "sameCountry": "{country}의 다른 도시",
+      "nearby": "인근 도시",
+      "sameTimezone": "같은 시간대 ({offset})",
+      "distanceKm": "{km} km",
+      "viewTimezone": "IANA 시간대 보기",
+      "otherLanguages": "다른 언어로 보기"
+    },
+    "directory": {
+      "metaTitle": "세계 도시 시간 디렉터리 — 지역별 현재 현지 시간 | Datetime.app",
+      "metaDescription": "전 세계 주요 {count}개 도시의 현재 현지 시간, UTC 오프셋 및 시간대를 지역별로 확인하세요.",
+      "eyebrow": "세계 시계 디렉터리",
+      "title": "세계 도시",
+      "description": "전 세계 주요 {count}개 도시의 현재 현지 시간, 시간대 및 서머타임 정보.",
+      "searchPlaceholder": "도시, 국가 또는 시간대 검색...",
+      "allRegions": "전체 지역",
+      "citiesCount": "{count}개 도시",
+      "noResults": "일치하는 도시가 없습니다.",
+      "regions": {
+        "North America": "북아메리카",
+        "South America": "남아메리카",
+        "Europe": "유럽",
+        "Asia": "아시아",
+        "Africa": "아프리카",
+        "Oceania": "오세아니아"
+      }
+    }
   },
   "common": {
     "date": "날짜",

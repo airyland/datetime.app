@@ -395,16 +395,25 @@
       "currentTime": "Сколько сейчас времени в {cityName}?",
       "utcDifference": "Какая разница во времени между {cityName} и UTC?",
       "daylightSaving": "Действует ли в {cityName} летнее время?",
-      "timeComparison": "Как время в {cityName} соотносится со временем в других крупных городах?"
+      "timeComparison": "Как время в {cityName} соотносится со временем в других крупных городах?",
+      "sunriseSunset": "Во сколько сегодня восход и закат в {cityName}?"
     },
     "faqAnswers": {
       "currentTime": "Текущее местное время в {cityName}, {country} - {currentTime}. {cityName} находится в часовом поясе {timezone}.",
       "utcDifference": "{cityName} следует времени {timezone}. Текущее смещение от UTC составляет {offset} часов.",
       "daylightSaving": "Это зависит от местных правил {country}. Текущее время {currentTime}, которое автоматически корректируется на летнее время, когда это применимо.",
-      "timeComparison": "Вот как текущее время в {cityName} сравнивается со временем в других крупных городах: {comparison}"
+      "timeComparison": "Вот как текущее время в {cityName} сравнивается со временем в других крупных городах: {comparison}",
+      "currentTimeStable": "{cityName}, {country} находится в часовом поясе {timezone}, сейчас действует {longName} ({abbr}, {offset}). Точное время до секунды показано на часах выше.",
+      "daylightSavingObserved": "Да, {cityName} переходит на летнее время между {standardAbbr} ({standardOffset}) и {dstAbbr} ({dstOffset}). Следующий перевод часов — {nextDate}.",
+      "daylightSavingNotObserved": "Нет, {cityName} не переходит на летнее время. Круглый год действует {standardAbbr} ({standardOffset}).",
+      "sunriseSunset": "Сегодня ({cityName}): восход солнца в {sunrise}, солнечный полдень в {solarNoon}, закат в {sunset}, длина дня — {dayLength}."
     },
     "sun": {
-      "dayLength": "Длина светового дня"
+      "dayLength": "Длина светового дня",
+      "solarNoon": "Солнечный полдень",
+      "dawn": "Рассвет",
+      "dusk": "Сумерки",
+      "vsYesterday": "{delta} за сутки"
     },
     "workingHours": {
       "title": "Рабочее время",
@@ -414,7 +423,10 @@
     },
     "timeComparisonSection": {
       "title": "Сравнение времени",
-      "unavailable": "Сравнение времени сейчас недоступно."
+      "unavailable": "Сравнение времени сейчас недоступно.",
+      "compareLink": "Сравнить {cityA} и {cityB}",
+      "overlapHours": "{hours} ч совпадения",
+      "noOverlap": "Нет совпадения 9–18"
     },
     "upcomingHolidays": {
       "title": "Ближайшие праздники",
@@ -691,7 +703,58 @@
       "Ivory Coast": "Кот-д’Ивуар"
     },
     "metaTitle": "Текущее время в {cityName}, {countryName} | Datetime.app",
-    "metaDescription": "Текущее местное время в {cityName}, {countryName} (часовой пояс {timezone})"
+    "metaDescription": "Текущее местное время в {cityName}, {countryName} (часовой пояс {timezone})",
+    "citiesBreadcrumb": "Города",
+    "metaDescriptionRich": "Точное местное время: {cityName}, {countryName} ({abbr}, {offset}). Онлайн-часы, часовой пояс {timezone}, летнее время, восход и закат, праздники и разница во времени.",
+    "overview": {
+      "title": "Обзор времени",
+      "summaryWithDst": "{cityName}, {country} использует часовой пояс {timezone} ({abbr}, {offset}). Здесь применяется переход на летнее время между {standardAbbr} ({standardOffset}) и {dstAbbr} ({dstOffset}).",
+      "summaryNoDst": "{cityName}, {country} круглый год использует часовой пояс {timezone} ({abbr}, {offset}) без перехода на летнее время.",
+      "solarSentence": "Сегодня ({cityName}): восход солнца в {sunrise}, закат в {sunset}, продолжительность светового дня — {dayLength}."
+    },
+    "dst": {
+      "title": "Летнее время (DST)",
+      "observed": "Применяется",
+      "notObserved": "Не применяется",
+      "activeNow": "Летнее время",
+      "standardNow": "Стандартное время",
+      "standardTime": "Стандартное время",
+      "daylightTime": "Летнее время",
+      "nextChange": "Следующий перевод часов",
+      "inDays": "через {days} дн.",
+      "springForward": "Часы переводятся на 1 час вперёд ({from} → {to})",
+      "fallBack": "Часы переводятся на 1 час назад ({from} → {to})",
+      "noDstNote": "{cityName} круглый год живет по {offset} ({abbr}) без перевода часов."
+    },
+    "related": {
+      "title": "Связанные города",
+      "description": "Узнайте местное время в ближайших городах, в той же стране и в том же часовом поясе.",
+      "sameCountry": "Другие города ({country})",
+      "nearby": "Ближайшие города",
+      "sameTimezone": "Тот же часовой пояс ({offset})",
+      "distanceKm": "{km} км",
+      "viewTimezone": "Часовой пояс IANA",
+      "otherLanguages": "Эта страница на других языках"
+    },
+    "directory": {
+      "metaTitle": "Справочник городов мира — Местное время по регионам | Datetime.app",
+      "metaDescription": "Точное местное время, смещение UTC и часовые пояса для {count} крупных городов мира.",
+      "eyebrow": "Справочник мирового времени",
+      "title": "Города мира",
+      "description": "Текущее местное время, часовые пояса и летнее время для {count} крупных городов.",
+      "searchPlaceholder": "Поиск городов, стран или часовых поясов...",
+      "allRegions": "Все регионы",
+      "citiesCount": "{count} городов",
+      "noResults": "Подходящие города не найдены.",
+      "regions": {
+        "North America": "Северная Америка",
+        "South America": "Южная Америка",
+        "Europe": "Европа",
+        "Asia": "Азия",
+        "Africa": "Африка",
+        "Oceania": "Океания"
+      }
+    }
   },
   "languageSuggestion": {
     "title": "Предложение языка",

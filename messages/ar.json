@@ -520,16 +520,25 @@
       "currentTime": "الوقت المحلي الحالي في {cityName}، {country} هو {currentTime}. تقع {cityName} في المنطقة الزمنية {timezone}.",
       "daylightSaving": "هذا يعتمد على اللوائح المحلية في {country}. الوقت الحالي هو {currentTime}، والذي يتكيف تلقائياً مع التوقيت الصيفي عند الحاجة.",
       "utcDifference": "تتبع {cityName} توقيت {timezone}. الإزاحة الحالية عن UTC هي {offset} ساعة.",
-      "timeComparison": "فيما يلي مقارنة بين الوقت الحالي في {cityName} وبعض المدن الكبرى الأخرى: {comparison}"
+      "timeComparison": "فيما يلي مقارنة بين الوقت الحالي في {cityName} وبعض المدن الكبرى الأخرى: {comparison}",
+      "currentTimeStable": "تقع {cityName} ({country}) في المنطقة الزمنية {timezone} وتعمل حاليًا بتوقيت {longName} ({abbr}، {offset}). راجع الساعة المباشرة أعلاه للوقت الدقيق.",
+      "daylightSavingObserved": "نعم، تطبق {cityName} التوقيت الصيفي بالتبديل بين {standardAbbr} ({standardOffset}) و{dstAbbr} ({dstOffset}). التغيير القادم في {nextDate}.",
+      "daylightSavingNotObserved": "لا، لا تطبق {cityName} التوقيت الصيفي وتبقى على {standardAbbr} ({standardOffset}) طوال العام.",
+      "sunriseSunset": "اليوم في {cityName}، شروق الشمس الساعة {sunrise}، الظهر الشمسي {solarNoon}، وغروب الشمس {sunset}، بإجمالي طول نهار {dayLength}."
     },
     "faqQuestions": {
       "currentTime": "كم الوقت الآن في {cityName}؟",
       "daylightSaving": "هل تتبع {cityName} التوقيت الصيفي؟",
       "utcDifference": "ما الفرق الزمني بين {cityName} و UTC؟",
-      "timeComparison": "كيف يقارن الوقت في {cityName} مع المدن العالمية الرئيسية الأخرى؟"
+      "timeComparison": "كيف يقارن الوقت في {cityName} مع المدن العالمية الرئيسية الأخرى؟",
+      "sunriseSunset": "متى شروق الشمس وغروبها اليوم في {cityName}؟"
     },
     "sun": {
-      "dayLength": "طول النهار"
+      "dayLength": "طول النهار",
+      "solarNoon": "الظهر الشمسي",
+      "dawn": "الفجر المدني",
+      "dusk": "الغسق المدني",
+      "vsYesterday": "{delta} مقارنة بالأمس"
     },
     "workingHours": {
       "title": "ساعات العمل",
@@ -539,7 +548,10 @@
     },
     "timeComparisonSection": {
       "title": "مقارنة الوقت",
-      "unavailable": "مقارنة الوقت غير متاحة حالياً."
+      "unavailable": "مقارنة الوقت غير متاحة حالياً.",
+      "compareLink": "مقارنة {cityA} و{cityB}",
+      "overlapHours": "{hours} س عمل مشتركة",
+      "noOverlap": "لا يوجد وقت عمل مشترك"
     },
     "upcomingHolidays": {
       "title": "العطل القادمة",
@@ -562,7 +574,58 @@
     "unixTimestamp": "الطابع الزمني Unix",
     "utcTime": "وقت UTC",
     "metaTitle": "الوقت الحالي في {cityName}، {countryName} | Datetime.app",
-    "metaDescription": "الوقت المحلي الحالي في {cityName}، {countryName} (المنطقة الزمنية {timezone})"
+    "metaDescription": "الوقت المحلي الحالي في {cityName}، {countryName} (المنطقة الزمنية {timezone})",
+    "citiesBreadcrumb": "المدن",
+    "metaDescriptionRich": "الوقت المحلي الحالي في {cityName}، {countryName} ({abbr}، {offset}). ساعة مباشرة مع التوقيت الصيفي ({timezone})، شروق وغروب الشمس، العطلات الرسمية وفارق التوقيت.",
+    "overview": {
+      "title": "نظرة عامة على الوقت",
+      "summaryWithDst": "تستخدم {cityName} في {country} المنطقة الزمنية {timezone} ({abbr}، {offset}) وتطبق التوقيت الصيفي بين {standardAbbr} ({standardOffset}) و{dstAbbr} ({dstOffset}).",
+      "summaryNoDst": "تستخدم {cityName} في {country} المنطقة الزمنية {timezone} ({abbr}، {offset}) طوال العام ولا تطبق التوقيت الصيفي.",
+      "solarSentence": "اليوم في {cityName} تشرق الشمس في {sunrise} وتغرب في {sunset} بطول نهار {dayLength}."
+    },
+    "dst": {
+      "title": "التوقيت الصيفي",
+      "observed": "مُطبق",
+      "notObserved": "غير مطبق",
+      "activeNow": "التوقيت الصيفي نشط",
+      "standardNow": "التوقيت القياسي",
+      "standardTime": "التوقيت القياسي",
+      "daylightTime": "التوقيت الصيفي",
+      "nextChange": "التغيير القادم",
+      "inDays": "خلال {days} يوم",
+      "springForward": "تقديم الساعة ساعة واحدة ({from} → {to})",
+      "fallBack": "تأخير الساعة ساعة واحدة ({from} → {to})",
+      "noDstNote": "تبقى {cityName} على {offset} ({abbr}) طوال العام دون تغيير الساعة."
+    },
+    "related": {
+      "title": "مدن ذات صلة",
+      "description": "استكشف الوقت المحلي في المدن القريبة وفي نفس الدولة ونفس المنطقة الزمنية.",
+      "sameCountry": "مدن أخرى في {country}",
+      "nearby": "مدن قريبة",
+      "sameTimezone": "نفس المنطقة الزمنية ({offset})",
+      "distanceKm": "{km} كم",
+      "viewTimezone": "عرض منطقة IANA الزمنية",
+      "otherLanguages": "هذه الصفحة بلغات أخرى"
+    },
+    "directory": {
+      "metaTitle": "دليل مدن العالم — الوقت المحلي حسب المنطقة | Datetime.app",
+      "metaDescription": "تصفح الوقت المحلي الحالي وفارق UTC والمناطق الزمنية لـ {count} مدينة رئيسية حول العالم.",
+      "eyebrow": "دليل الساعة العالمية",
+      "title": "مدن العالم",
+      "description": "الوقت المحلي الحالي والمناطق الزمنية وحالة التوقيت الصيفي لـ {count} مدينة رئيسية.",
+      "searchPlaceholder": "ابحث عن المدن أو الدول أو المناطق الزمنية...",
+      "allRegions": "جميع المناطق",
+      "citiesCount": "{count} مدينة",
+      "noResults": "لم يتم العثور على مدن مطابقة.",
+      "regions": {
+        "North America": "أمريكا الشمالية",
+        "South America": "أمريكا الجنوبية",
+        "Europe": "أوروبا",
+        "Asia": "آسيا",
+        "Africa": "أفريقيا",
+        "Oceania": "أوقيانوسيا"
+      }
+    }
   },
   "common": {
     "date": "التاريخ",

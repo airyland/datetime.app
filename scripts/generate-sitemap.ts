@@ -10,6 +10,7 @@ const BUILD_DATE = new Date().toISOString().split('T')[0];
 // Localized static pages (exist in all 14 locales)
 const staticPages = [
   '', // home page
+  'cities',
   'age-calculator',
   'utc',
   'unix-timestamp',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { citiesData } from './metadata'
 import { getTranslations } from 'next-intl/server'
 import { SITE_URL, localeUrl, pageAlternates } from '@/lib/seo'
+import { getTimezoneSnapshot } from '@/lib/city-seo'
 
 interface LayoutProps {
   params: Promise<{ city: string; locale: string }>;
@@ -39,16 +40,19 @@ export async function generateMetadata({ params: paramsPromise }: LayoutProps): 
 
   const localizedCityName = getLocalizedCityName(city);
   const localizedCountryName = getLocalizedCountryName(cityInfo.country);
+  const tzSnap = getTimezoneSnapshot(cityInfo.timezone, new Date());
 
   const title = t('metaTitle', {
     cityName: localizedCityName,
     countryName: localizedCountryName,
   });
 
-  const description = t('metaDescription', {
+  const description = t('metaDescriptionRich', {
     cityName: localizedCityName,
     countryName: localizedCountryName,
     timezone: cityInfo.timezone,
+    abbr: tzSnap.abbr,
+    offset: tzSnap.offsetLabel,
   });
 
   const path = `cities/${city}`

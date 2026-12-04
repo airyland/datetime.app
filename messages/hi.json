@@ -520,16 +520,25 @@
       "currentTime": "{cityName}, {country} में वर्तमान स्थानीय समय {currentTime} है। {cityName} {timezone} समय क्षेत्र में स्थित है।",
       "daylightSaving": "यह {country} के स्थानीय नियमों पर निर्भर करता है। वर्तमान समय {currentTime} है, जो लागू होने पर दिन की रोशनी बचत समय के लिए स्वचालित रूप से समायोजित होता है।",
       "utcDifference": "{cityName} {timezone} समय का पालन करता है। UTC से वर्तमान ऑफसेट {offset} घंटे है।",
-      "timeComparison": "{cityName} और अन्य प्रमुख शहरों के वर्तमान समय का अंतर इस प्रकार है: {comparison}"
+      "timeComparison": "{cityName} और अन्य प्रमुख शहरों के वर्तमान समय का अंतर इस प्रकार है: {comparison}",
+      "currentTimeStable": "{cityName}, {country} {timezone} समय क्षेत्र में है और वर्तमान में {longName} ({abbr}, {offset}) का पालन करता है। सटीक समय के लिए ऊपर लाइव घड़ी देखें।",
+      "daylightSavingObserved": "हाँ, {cityName} में डेलाइट सेविंग टाइम लागू है ({standardAbbr} {standardOffset} और {dstAbbr} {dstOffset})। अगला बदलाव {nextDate} को है।",
+      "daylightSavingNotObserved": "नहीं, {cityName} में डेलाइट सेविंग टाइम लागू नहीं होता। यह पूरे वर्ष {standardAbbr} ({standardOffset}) पर रहता है।",
+      "sunriseSunset": "आज {cityName} में सूर्योदय {sunrise} बजे, सौर दोपहर {solarNoon} बजे और सूर्यास्त {sunset} बजे है (दिन की लंबाई {dayLength})।"
     },
     "faqQuestions": {
       "currentTime": "{cityName} में अभी क्या समय है?",
-      "daylightSaving": "क्या {cityName} में दिन की रोशनी बचत समय लागू होता है?",
+      "daylightSaving": "क्या {cityName} में डेलाइट सेविंग टाइम (DST) लागू होता है?",
       "utcDifference": "{cityName} और UTC के बीच समय का अंतर क्या है?",
-      "timeComparison": "{cityName} का समय अन्य प्रमुख शहरों की तुलना में कैसा है?"
+      "timeComparison": "{cityName} का समय अन्य प्रमुख शहरों की तुलना में कैसा है?",
+      "sunriseSunset": "आज {cityName} में सूर्योदय और सूर्यास्त कब है?"
     },
     "sun": {
-      "dayLength": "दिन की लंबाई"
+      "dayLength": "दिन की लंबाई",
+      "solarNoon": "सौर दोपहर",
+      "dawn": "प्रभात",
+      "dusk": "संध्या",
+      "vsYesterday": "कल से {delta}"
     },
     "workingHours": {
       "title": "कार्य समय",
@@ -539,7 +548,10 @@
     },
     "timeComparisonSection": {
       "title": "समय तुलना",
-      "unavailable": "समय तुलना वर्तमान में उपलब्ध नहीं है।"
+      "unavailable": "समय तुलना वर्तमान में उपलब्ध नहीं है।",
+      "compareLink": "{cityA} और {cityB} की तुलना",
+      "overlapHours": "{hours} घंटे साझा कार्य समय",
+      "noOverlap": "9–18 कोई साझा समय नहीं"
     },
     "upcomingHolidays": {
       "title": "आगामी छुट्टियाँ",
@@ -562,7 +574,58 @@
     "unixTimestamp": "Unix टाइमस्टैम्प",
     "utcTime": "UTC समय",
     "metaTitle": "{countryName} के {cityName} में वर्तमान समय | Datetime.app",
-    "metaDescription": "{countryName} के {cityName} में वर्तमान स्थानीय समय ({timezone} समय क्षेत्र)"
+    "metaDescription": "{countryName} के {cityName} में वर्तमान स्थानीय समय ({timezone} समय क्षेत्र)",
+    "citiesBreadcrumb": "शहर",
+    "metaDescriptionRich": "{cityName}, {countryName} में वर्तमान स्थानीय समय ({abbr}, {offset})। लाइव घड़ी, {timezone} डेलाइट सेविंग स्थिति, सूर्योदय-सूर्यास्त, छुट्टियाँ और समय अंतर देखें।",
+    "overview": {
+      "title": "समय का सारांश",
+      "summaryWithDst": "{cityName}, {country} {timezone} समय क्षेत्र ({abbr}, {offset}) का उपयोग करता है। यहाँ डेलाइट सेविंग टाइम लागू होता है जो {standardAbbr} ({standardOffset}) और {dstAbbr} ({dstOffset}) के बीच बदलता है।",
+      "summaryNoDst": "{cityName}, {country} पूरे वर्ष {timezone} समय क्षेत्र ({abbr}, {offset}) का उपयोग करता है और डेलाइट सेविंग टाइम लागू नहीं होता।",
+      "solarSentence": "आज {cityName} में सूर्योदय {sunrise} बजे और सूर्यास्त {sunset} बजे है, जिससे दिन की लंबाई {dayLength} है।"
+    },
+    "dst": {
+      "title": "डेलाइट सेविंग टाइम (DST)",
+      "observed": "लागू है",
+      "notObserved": "लागू नहीं",
+      "activeNow": "DST सक्रिय",
+      "standardNow": "मानक समय",
+      "standardTime": "मानक समय",
+      "daylightTime": "डेलाइट टाइम",
+      "nextChange": "अगला समय परिवर्तन",
+      "inDays": "{days} दिनों में",
+      "springForward": "घड़ी 1 घंटा आगे बढ़ेगी ({from} → {to})",
+      "fallBack": "घड़ी 1 घंटा पीछे होगी ({from} → {to})",
+      "noDstNote": "{cityName} पूरे वर्ष बिना किसी बदलाव के {offset} ({abbr}) पर रहता है।"
+    },
+    "related": {
+      "title": "संबंधित शहर",
+      "description": "नज़दीकी, उसी देश और उसी समय क्षेत्र के शहरों का स्थानीय समय देखें।",
+      "sameCountry": "{country} के अन्य शहर",
+      "nearby": "नज़दीकी शहर",
+      "sameTimezone": "समान समय क्षेत्र ({offset})",
+      "distanceKm": "{km} किमी",
+      "viewTimezone": "IANA समय क्षेत्र देखें",
+      "otherLanguages": "अन्य भाषाओं में यह पृष्ठ"
+    },
+    "directory": {
+      "metaTitle": "विश्व शहर समय निर्देशिका — क्षेत्र के अनुसार स्थानीय समय | Datetime.app",
+      "metaDescription": "दुनिया भर के {count} प्रमुख शहरों का वर्तमान स्थानीय समय, UTC ऑफसेट और समय क्षेत्र देखें।",
+      "eyebrow": "विश्व घड़ी निर्देशिका",
+      "title": "विश्व के शहर",
+      "description": "दुनिया के {count} प्रमुख शहरों का वर्तमान स्थानीय समय, समय क्षेत्र और DST स्थिति।",
+      "searchPlaceholder": "शहर, देश या समय क्षेत्र खोजें...",
+      "allRegions": "सभी क्षेत्र",
+      "citiesCount": "{count} शहर",
+      "noResults": "कोई शहर नहीं मिला।",
+      "regions": {
+        "North America": "उत्तरी अमेरिका",
+        "South America": "दक्षिणी अमेरिका",
+        "Europe": "यूरोप",
+        "Asia": "एशिया",
+        "Africa": "अफ्रीका",
+        "Oceania": "ओशिनिया"
+      }
+    }
   },
   "common": {
     "date": "दिनांक",

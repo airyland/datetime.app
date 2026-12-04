@@ -349,7 +349,11 @@
     "enterFullscreen": "進入全螢幕",
     "toggleTheme": "切換主題",
     "sun": {
-      "dayLength": "白晝長度"
+      "dayLength": "白晝長度",
+      "solarNoon": "正午",
+      "dawn": "拂曉",
+      "dusk": "黃昏",
+      "vsYesterday": "較昨日 {delta}"
     },
     "workingHours": {
       "title": "工作時間",
@@ -359,7 +363,10 @@
     },
     "timeComparisonSection": {
       "title": "時間比較",
-      "unavailable": "暫時無法提供時間比較資訊。"
+      "unavailable": "暫時無法提供時間比較資訊。",
+      "compareLink": "比較 {cityA} 與 {cityB}",
+      "overlapHours": "工作重疊 {hours} 小時",
+      "noOverlap": "工作時間無重疊"
     },
     "upcomingHolidays": {
       "title": "即將到來的節假日",
@@ -375,14 +382,19 @@
     "faqQuestions": {
       "currentTime": "{cityName}現在是幾點？",
       "utcDifference": "{cityName}與UTC的時差是多少？",
-      "daylightSaving": "{cityName}實行夏令時嗎？",
-      "timeComparison": "{cityName}與其他主要城市的時間差是多少？"
+      "daylightSaving": "{cityName}實行夏令時間嗎？",
+      "timeComparison": "{cityName}與其他主要城市的時間差是多少？",
+      "sunriseSunset": "{cityName}今天的日出和日落時間是幾點？"
     },
     "faqAnswers": {
       "currentTime": "{cityName}, {country}的當前本地時間是{currentTime}。{cityName}位於{timezone}時區。",
       "utcDifference": "{cityName}遵循{timezone}時間。當前與UTC的偏移量是{offset}小時。",
       "daylightSaving": "這取決於{country}的當地法規。當前時間是{currentTime}，適用時會自動調整夏令時。",
-      "timeComparison": "{cityName}與其他主要城市的當前時間差異如下：{comparison}"
+      "timeComparison": "{cityName}與其他主要城市的當前時間差異如下：{comparison}",
+      "currentTimeStable": "{cityName}（{country}）使用 {timezone} 時區，目前為 {longName}（{abbr}，{offset}）。頁面頂端的即時時鐘可查看精確到秒的本地時間。",
+      "daylightSavingObserved": "是的，{cityName}實行日光節約時間，在 {standardAbbr}（{standardOffset}）與 {dstAbbr}（{dstOffset}）之間切換。下一次調整日期為 {nextDate}。",
+      "daylightSavingNotObserved": "不實行。{cityName}全年維持 {standardAbbr}（{standardOffset}），不調整日光節約時間。",
+      "sunriseSunset": "今天{cityName}的日出時間是 {sunrise}，正午為 {solarNoon}，日落時間是 {sunset}，總日照時長約 {dayLength}。"
     },
     "cityNames": {
       "new-york": "紐約",
@@ -648,7 +660,58 @@
       "Ivory Coast": "象牙海岸"
     },
     "metaTitle": "{countryName}{cityName}時間 | {countryName}{cityName}當前時間",
-    "metaDescription": "{cityName}, {countryName}的當前本地時間（{timezone}時區）"
+    "metaDescription": "{cityName}, {countryName}的當前本地時間（{timezone}時區）",
+    "citiesBreadcrumb": "世界城市",
+    "metaDescriptionRich": "{cityName}（{countryName}）目前即時本地時間（{abbr}，{offset}）。查看 {timezone} 時區日光節約時間狀態、日出日落時刻、國定假日與全球城市時差。",
+    "overview": {
+      "title": "時間概況",
+      "summaryWithDst": "{cityName}（{country}）採用 {timezone} 時區（目前為 {abbr}，{offset}）。當地實行日光節約時間，在標準時間 {standardAbbr}（{standardOffset}）與夏令時間 {dstAbbr}（{dstOffset}）之間切換。",
+      "summaryNoDst": "{cityName}（{country}）全年採用 {timezone} 時區（{abbr}，{offset}），不實行日光節約時間。",
+      "solarSentence": "今日{cityName}日出時間為 {sunrise}，日落時間為 {sunset}，全天日照時長 {dayLength}。"
+    },
+    "dst": {
+      "title": "日光節約時間",
+      "observed": "實行夏令時間",
+      "notObserved": "無夏令時間",
+      "activeNow": "目前為夏令時間",
+      "standardNow": "目前為標準時間",
+      "standardTime": "標準時間",
+      "daylightTime": "夏令時間",
+      "nextChange": "下次調整時間",
+      "inDays": "{days} 天後",
+      "springForward": "時鐘撥快 1 小時（{from} → {to}）",
+      "fallBack": "時鐘撥慢 1 小時（{from} → {to}）",
+      "noDstNote": "{cityName}全年維持 {offset}（{abbr}），無需調整時鐘。"
+    },
+    "related": {
+      "title": "相關城市時間",
+      "description": "瀏覽同國家、鄰近及同一時區的城市目前時間。",
+      "sameCountry": "{country}其他城市",
+      "nearby": "鄰近城市",
+      "sameTimezone": "同一時區（{offset}）",
+      "distanceKm": "{km} 公里",
+      "viewTimezone": "查看 IANA 時區詳情",
+      "otherLanguages": "其他語言版本"
+    },
+    "directory": {
+      "metaTitle": "世界城市時間目錄 — 全球主要城市目前時間與時區 | Datetime.app",
+      "metaDescription": "按地區瀏覽全球 {count} 個主要城市的即時本地時間、UTC 偏移、時區與夏令時間資訊。",
+      "eyebrow": "世界時鐘目錄",
+      "title": "世界城市",
+      "description": "查看全球 {count} 個主要城市的目前本地時間、時區與日光節約時間狀態。",
+      "searchPlaceholder": "搜尋城市、國家或時區...",
+      "allRegions": "全部地區",
+      "citiesCount": "共 {count} 個城市",
+      "noResults": "找不到符合的城市。",
+      "regions": {
+        "North America": "北美洲",
+        "South America": "南美洲",
+        "Europe": "歐洲",
+        "Asia": "亞洲",
+        "Africa": "非洲",
+        "Oceania": "大洋洲"
+      }
+    }
   },
   "utc": {
     "title": "協調世界時 (UTC)",

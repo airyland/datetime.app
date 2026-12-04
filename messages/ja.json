@@ -395,16 +395,25 @@
       "currentTime": "{cityName}の現在時刻は何時ですか？",
       "utcDifference": "{cityName}とUTCの時差はどのくらいですか？",
       "daylightSaving": "{cityName}は夏時間を採用していますか？",
-      "timeComparison": "{cityName}の時間はほかの主要都市とどのように違いますか？"
+      "timeComparison": "{cityName}の時間はほかの主要都市とどのように違いますか？",
+      "sunriseSunset": "今日の{cityName}の日の出と日の入りは何時ですか？"
     },
     "faqAnswers": {
       "currentTime": "{cityName}、{country}の現在の現地時間は{currentTime}です。{cityName}は{timezone}タイムゾーンにあります。",
       "utcDifference": "{cityName}は{timezone}時間に従います。UTCからの現在のオフセットは{offset}時間です。",
       "daylightSaving": "これは{country}の地域規制によります。現在時刻は{currentTime}で、該当する場合は夏時間に自動的に調整されます。",
-      "timeComparison": "{cityName}の現在時刻と他の主要都市の時刻の比較は次のとおりです：{comparison}"
+      "timeComparison": "{cityName}の現在時刻と他の主要都市の時刻の比較は次のとおりです：{comparison}",
+      "currentTimeStable": "{cityName}（{country}）は {timezone} タイムゾーンにあり、現在は {longName}（{abbr}、{offset}）です。正確な現在時刻はページ上部のリアルタイム時計をご覧ください。",
+      "daylightSavingObserved": "はい、{cityName}はサマータイムを実施しており、{standardAbbr}（{standardOffset}）と {dstAbbr}（{dstOffset}）を切り替えます。次回の切り替え日は {nextDate} です。",
+      "daylightSavingNotObserved": "いいえ、{cityName}ではサマータイムを実施していません。年間を通じて {standardAbbr}（{standardOffset}）です。",
+      "sunriseSunset": "本日の{cityName}の日の出は {sunrise}、南中は {solarNoon}、日の入りは {sunset}、日照時間は {dayLength} です。"
     },
     "sun": {
-      "dayLength": "昼の長さ"
+      "dayLength": "昼の長さ",
+      "solarNoon": "南中時刻",
+      "dawn": "夜明け",
+      "dusk": "夕暮れ",
+      "vsYesterday": "昨日比 {delta}"
     },
     "workingHours": {
       "title": "勤務時間",
@@ -414,7 +423,10 @@
     },
     "timeComparisonSection": {
       "title": "時間の比較",
-      "unavailable": "時間の比較情報は現在利用できません。"
+      "unavailable": "時間の比較情報は現在利用できません。",
+      "compareLink": "{cityA}と{cityB}を比較",
+      "overlapHours": "勤務時間の重複 {hours}時間",
+      "noOverlap": "9–18時の重複なし"
     },
     "upcomingHolidays": {
       "title": "今後の祝日",
@@ -691,7 +703,58 @@
       "Ivory Coast": "コートジボワール"
     },
     "metaTitle": "{countryName}・{cityName}の現在時刻 | Datetime.app",
-    "metaDescription": "{countryName}の{cityName}の現在の現地時刻（{timezone}タイムゾーン）"
+    "metaDescription": "{countryName}の{cityName}の現在の現地時刻（{timezone}タイムゾーン）",
+    "citiesBreadcrumb": "世界の都市",
+    "metaDescriptionRich": "{cityName}（{countryName}）の現在時刻（{abbr}、{offset}）。リアルタイム時計で {timezone} のサマータイム、日の出・日の入り、祝日、主要都市との時差を確認できます。",
+    "overview": {
+      "title": "時刻の概要",
+      "summaryWithDst": "{cityName}（{country}）は {timezone} タイムゾーン（{abbr}、{offset}）を使用しています。サマータイムを導入しており、標準時 {standardAbbr}（{standardOffset}）と夏時間 {dstAbbr}（{dstOffset}）を切り替えます。",
+      "summaryNoDst": "{cityName}（{country}）は年間を通じて {timezone} タイムゾーン（{abbr}、{offset}）を使用しており、サマータイムはありません。",
+      "solarSentence": "本日の{cityName}の日の出は {sunrise}、日の入りは {sunset}、日照時間は {dayLength} です。"
+    },
+    "dst": {
+      "title": "サマータイム（夏時間）",
+      "observed": "実施あり",
+      "notObserved": "実施なし",
+      "activeNow": "夏時間適用中",
+      "standardNow": "標準時適用中",
+      "standardTime": "標準時",
+      "daylightTime": "夏時間",
+      "nextChange": "次回の切り替え",
+      "inDays": "あと {days} 日",
+      "springForward": "時計を1時間進めます（{from} → {to}）",
+      "fallBack": "時計を1時間戻します（{from} → {to}）",
+      "noDstNote": "{cityName}は年間を通じて {offset}（{abbr}）で、時刻変更はありません。"
+    },
+    "related": {
+      "title": "関連する都市",
+      "description": "同じ国、近隣、同じタイムゾーンの都市の現在時刻を確認できます。",
+      "sameCountry": "{country}の他の都市",
+      "nearby": "近くの都市",
+      "sameTimezone": "同じタイムゾーン（{offset}）",
+      "distanceKm": "{km} km",
+      "viewTimezone": "IANA タイムゾーンを見る",
+      "otherLanguages": "他の言語で表示"
+    },
+    "directory": {
+      "metaTitle": "世界の都市時刻一覧 — 地域別の現在時刻とタイムゾーン | Datetime.app",
+      "metaDescription": "北米・欧州・アジア・オセアニア・南米・アフリカの主要 {count} 都市の現在時刻、UTC オフセット、タイムゾーンを一覧表示。",
+      "eyebrow": "世界時計ディレクトリ",
+      "title": "世界の都市",
+      "description": "世界の主要 {count} 都市の現在時刻、タイムゾーン、サマータイム情報。",
+      "searchPlaceholder": "都市、国、タイムゾーンを検索...",
+      "allRegions": "すべての地域",
+      "citiesCount": "{count} 都市",
+      "noResults": "一致する都市が見つかりませんでした。",
+      "regions": {
+        "North America": "北アメリカ",
+        "South America": "南アメリカ",
+        "Europe": "ヨーロッパ",
+        "Asia": "アジア",
+        "Africa": "アフリカ",
+        "Oceania": "オセアニア"
+      }
+    }
   },
   "languageSuggestion": {
     "title": "言語の提案",

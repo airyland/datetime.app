@@ -392,7 +392,11 @@
     "enterFullscreen": "Entrer en plein écran",
     "toggleTheme": "Basculer le thème",
     "sun": {
-      "dayLength": "Durée du jour"
+      "dayLength": "Durée du jour",
+      "solarNoon": "Midi solaire",
+      "dawn": "Aube civile",
+      "dusk": "Crépuscule civil",
+      "vsYesterday": "{delta} / hier"
     },
     "workingHours": {
       "title": "Heures de travail",
@@ -402,7 +406,10 @@
     },
     "timeComparisonSection": {
       "title": "Comparaison des heures",
-      "unavailable": "La comparaison des heures n'est pas disponible pour le moment."
+      "unavailable": "La comparaison des heures n'est pas disponible pour le moment.",
+      "compareLink": "Comparer {cityA} et {cityB}",
+      "overlapHours": "{hours} h de chevauchement",
+      "noOverlap": "Aucun chevauchement 9–18"
     },
     "upcomingHolidays": {
       "title": "Jours fériés à venir",
@@ -418,14 +425,19 @@
     "faqQuestions": {
       "currentTime": "Quelle heure est-il maintenant à {cityName} ?",
       "utcDifference": "Quelle est la différence horaire entre {cityName} et UTC ?",
-      "daylightSaving": "{cityName} observe-t-elle l'heure d'été ?",
-      "timeComparison": "Comment l'heure à {cityName} se compare-t-elle à celle d'autres grandes villes ?"
+      "daylightSaving": "{cityName} applique-t-elle l’heure d’été ?",
+      "timeComparison": "Comment l'heure à {cityName} se compare-t-elle à celle d'autres grandes villes ?",
+      "sunriseSunset": "À quelle heure le soleil se lève-t-il et se couche-t-il aujourd’hui à {cityName} ?"
     },
     "faqAnswers": {
       "currentTime": "L'heure locale actuelle à {cityName}, {country} est {currentTime}. {cityName} se trouve dans le fuseau horaire {timezone}.",
       "utcDifference": "{cityName} suit l'heure {timezone}. Le décalage actuel par rapport à UTC est de {offset} heures.",
       "daylightSaving": "Cela dépend des réglementations locales de {country}. L'heure actuelle est {currentTime}, qui s'ajuste automatiquement à l'heure d'été le cas échéant.",
-      "timeComparison": "Voici comment l'heure actuelle à {cityName} se compare à celle d'autres grandes villes : {comparison}"
+      "timeComparison": "Voici comment l'heure actuelle à {cityName} se compare à celle d'autres grandes villes : {comparison}",
+      "currentTimeStable": "{cityName}, {country} se situe dans le fuseau {timezone} et utilise actuellement {longName} ({abbr}, {offset}). L’horloge en direct ci-dessus affiche l’heure exacte à la seconde près.",
+      "daylightSavingObserved": "Oui, {cityName} applique l’heure d’été entre {standardAbbr} ({standardOffset}) et {dstAbbr} ({dstOffset}). Le prochain changement aura lieu le {nextDate}.",
+      "daylightSavingNotObserved": "Non, {cityName} n’applique pas l’heure d’été et reste à {standardAbbr} ({standardOffset}) toute l’année.",
+      "sunriseSunset": "Aujourd’hui à {cityName}, le lever du soleil est à {sunrise}, le midi solaire à {solarNoon} et le coucher du soleil à {sunset}, pour une durée du jour de {dayLength}."
     },
     "cityNames": {
       "new-york": "New York",
@@ -691,7 +703,58 @@
       "Ivory Coast": "Côte d’Ivoire"
     },
     "metaTitle": "Heure actuelle à {cityName}, {countryName} | Datetime.app",
-    "metaDescription": "Heure locale actuelle à {cityName}, {countryName} (fuseau horaire {timezone})"
+    "metaDescription": "Heure locale actuelle à {cityName}, {countryName} (fuseau horaire {timezone})",
+    "citiesBreadcrumb": "Villes",
+    "metaDescriptionRich": "Heure locale actuelle à {cityName}, {countryName} ({abbr}, {offset}). Horloge en direct avec changement d’heure ({timezone}), lever/coucher du soleil, jours fériés et décalage horaire.",
+    "overview": {
+      "title": "Aperçu horaire",
+      "summaryWithDst": "{cityName}, {country} utilise le fuseau horaire {timezone} ({abbr}, {offset}). L’heure d’été y est appliquée, alternant entre {standardAbbr} ({standardOffset}) et {dstAbbr} ({dstOffset}).",
+      "summaryNoDst": "{cityName}, {country} utilise le fuseau horaire {timezone} ({abbr}, {offset}) toute l’année, sans changement d’heure.",
+      "solarSentence": "Aujourd’hui à {cityName}, le soleil se lève à {sunrise} et se couche à {sunset}, soit {dayLength} de jour."
+    },
+    "dst": {
+      "title": "Heure d’été (DST)",
+      "observed": "Appliquée",
+      "notObserved": "Non appliquée",
+      "activeNow": "Heure d’été active",
+      "standardNow": "Heure normale",
+      "standardTime": "Heure normale",
+      "daylightTime": "Heure d’été",
+      "nextChange": "Prochain changement",
+      "inDays": "dans {days} jours",
+      "springForward": "Avance d’une heure ({from} → {to})",
+      "fallBack": "Recul d’une heure ({from} → {to})",
+      "noDstNote": "{cityName} reste à {offset} ({abbr}) toute l’année sans changement d’heure."
+    },
+    "related": {
+      "title": "Villes associées",
+      "description": "Découvrez l’heure locale dans les villes voisines, du même pays ou du même fuseau horaire.",
+      "sameCountry": "Autres villes ({country})",
+      "nearby": "Villes à proximité",
+      "sameTimezone": "Même fuseau horaire ({offset})",
+      "distanceKm": "{km} km",
+      "viewTimezone": "Voir le fuseau IANA",
+      "otherLanguages": "Cette page dans d’autres langues"
+    },
+    "directory": {
+      "metaTitle": "Annuaire des Villes du Monde — Heure Locale par Région | Datetime.app",
+      "metaDescription": "Consultez l’heure locale actuelle, le décalage UTC et les fuseaux horaires de {count} grandes villes dans le monde.",
+      "eyebrow": "Annuaire horloge mondiale",
+      "title": "Villes du monde",
+      "description": "Heure locale, fuseaux horaires et changement d’heure pour {count} grandes villes.",
+      "searchPlaceholder": "Rechercher une ville, un pays ou un fuseau...",
+      "allRegions": "Toutes les régions",
+      "citiesCount": "{count} villes",
+      "noResults": "Aucune ville trouvée.",
+      "regions": {
+        "North America": "Amérique du Nord",
+        "South America": "Amérique du Sud",
+        "Europe": "Europe",
+        "Asia": "Asie",
+        "Africa": "Afrique",
+        "Oceania": "Océanie"
+      }
+    }
   },
   "languageSuggestion": {
     "title": "Suggestion de langue",

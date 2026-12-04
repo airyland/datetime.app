@@ -395,16 +395,25 @@
       "currentTime": "{cityName}'da şu an saat kaç?",
       "utcDifference": "{cityName} ile UTC arasındaki zaman farkı nedir?",
       "daylightSaving": "{cityName}'da yaz saati uygulaması var mı?",
-      "timeComparison": "{cityName}'daki saat, diğer büyük şehirlerle nasıl karşılaştırılır?"
+      "timeComparison": "{cityName}'daki saat, diğer büyük şehirlerle nasıl karşılaştırılır?",
+      "sunriseSunset": "Bugün {cityName} için gün doğumu ve gün batımı saat kaçta?"
     },
     "faqAnswers": {
       "currentTime": "{cityName}, {country}'deki güncel yerel saat {currentTime}. {cityName}, {timezone} saat diliminde yer almaktadır.",
       "utcDifference": "{cityName}, {timezone} saatini takip eder. UTC'den güncel sapma {offset} saattir.",
       "daylightSaving": "Bu, {country}'nin yerel düzenlemelerine bağlıdır. Güncel saat {currentTime} olup, geçerli olduğunda yaz saati uygulaması için otomatik olarak ayarlanır.",
-      "timeComparison": "{cityName}'daki güncel saat ile diğer büyük şehirlerin saat farkı şu şekildedir: {comparison}"
+      "timeComparison": "{cityName}'daki güncel saat ile diğer büyük şehirlerin saat farkı şu şekildedir: {comparison}",
+      "currentTimeStable": "{cityName} ({country}), {timezone} saat dilimindedir ve şu anda {longName} ({abbr}, {offset}) kullanmaktadır. Saniyesi saniyesine yerel saat için yukarıdaki canlı saate bakın.",
+      "daylightSavingObserved": "Evet, {cityName} yaz saati uygular ve {standardAbbr} ({standardOffset}) ile {dstAbbr} ({dstOffset}) arasında geçiş yapar. Sonraki değişiklik tarihi: {nextDate}.",
+      "daylightSavingNotObserved": "Hayır, {cityName} yaz saati uygulamaz. Yıl boyunca {standardAbbr} ({standardOffset}) kullanılır.",
+      "sunriseSunset": "Bugün {cityName} için gün doğumu {sunrise}, güneş öğlesi {solarNoon} ve gün batımı {sunset}; toplam gün uzunluğu {dayLength}."
     },
     "sun": {
-      "dayLength": "Gün uzunluğu"
+      "dayLength": "Gün uzunluğu",
+      "solarNoon": "Güneş öğlesi",
+      "dawn": "Şafak",
+      "dusk": "Alacakaranlık",
+      "vsYesterday": "düne göre {delta}"
     },
     "workingHours": {
       "title": "Çalışma saatleri",
@@ -414,7 +423,10 @@
     },
     "timeComparisonSection": {
       "title": "Saat karşılaştırması",
-      "unavailable": "Saat karşılaştırması şu anda kullanılamıyor."
+      "unavailable": "Saat karşılaştırması şu anda kullanılamıyor.",
+      "compareLink": "{cityA} ve {cityB} karşılaştır",
+      "overlapHours": "{hours} saat mesai çakışması",
+      "noOverlap": "9–18 çakışması yok"
     },
     "upcomingHolidays": {
       "title": "Yaklaşan tatiller",
@@ -691,7 +703,58 @@
       "Ivory Coast": "Côte d’Ivoire"
     },
     "metaTitle": "{cityName}, {countryName} Şu Anki Saat | Datetime.app",
-    "metaDescription": "{cityName}, {countryName} güncel yerel saat ({timezone} saat dilimi)"
+    "metaDescription": "{cityName}, {countryName} güncel yerel saat ({timezone} saat dilimi)",
+    "citiesBreadcrumb": "Şehirler",
+    "metaDescriptionRich": "{cityName}, {countryName} güncel yerel saati ({abbr}, {offset}). Canlı saat, {timezone} yaz saati durumu, gün doğumu ve batımı, resmi tatiller ve saat farkını görüntüleyin.",
+    "overview": {
+      "title": "Saat özeti",
+      "summaryWithDst": "{cityName} ({country}), {timezone} saat dilimini ({abbr}, {offset}) kullanır. Yaz saati uygulaması vardır ve {standardAbbr} ({standardOffset}) ile {dstAbbr} ({dstOffset}) arasında geçiş yapar.",
+      "summaryNoDst": "{cityName} ({country}), yıl boyunca {timezone} saat dilimini ({abbr}, {offset}) kullanır ve yaz saati uygulaması yoktur.",
+      "solarSentence": "Bugün {cityName} için gün doğumu {sunrise}, gün batımı {sunset} ve gün uzunluğu {dayLength}."
+    },
+    "dst": {
+      "title": "Yaz saati uygulaması",
+      "observed": "Uygulanıyor",
+      "notObserved": "Uygulanmıyor",
+      "activeNow": "Yaz saati aktif",
+      "standardNow": "Standart saat",
+      "standardTime": "Standart saat",
+      "daylightTime": "Yaz saati",
+      "nextChange": "Sonraki saat değişikliği",
+      "inDays": "{days} gün içinde",
+      "springForward": "Saatler 1 saat ileri alınır ({from} → {to})",
+      "fallBack": "Saatler 1 saat geri alınır ({from} → {to})",
+      "noDstNote": "{cityName} saat değişikliği olmadan yıl boyunca {offset} ({abbr}) kullanır."
+    },
+    "related": {
+      "title": "İlgili şehirler",
+      "description": "Yakındaki, aynı ülkedeki ve aynı saat dilimindeki şehirlerin yerel saatlerini keşfedin.",
+      "sameCountry": "{country} içindeki diğer şehirler",
+      "nearby": "Yakındaki şehirler",
+      "sameTimezone": "Aynı saat dilimi ({offset})",
+      "distanceKm": "{km} km",
+      "viewTimezone": "IANA saat dilimini gör",
+      "otherLanguages": "Bu sayfa diğer dillerde"
+    },
+    "directory": {
+      "metaTitle": "Dünya Şehirleri Saat Rehberi — Bölgeye Göre Yerel Saat | Datetime.app",
+      "metaDescription": "Dünya genelindeki {count} büyük şehir için güncel yerel saat, UTC farkı ve saat dilimlerini inceleyin.",
+      "eyebrow": "Dünya Saati Rehberi",
+      "title": "Dünya Şehirleri",
+      "description": "Dünya genelinde {count} büyük şehir için güncel yerel saat, saat dilimleri ve yaz saati durumu.",
+      "searchPlaceholder": "Şehir, ülke veya saat dilimi ara...",
+      "allRegions": "Tüm bölgeler",
+      "citiesCount": "{count} şehir",
+      "noResults": "Eşleşen şehir bulunamadı.",
+      "regions": {
+        "North America": "Kuzey Amerika",
+        "South America": "Güney Amerika",
+        "Europe": "Avrupa",
+        "Asia": "Asya",
+        "Africa": "Afrika",
+        "Oceania": "Okyanusya"
+      }
+    }
   },
   "languageSuggestion": {
     "title": "Dil Önerisi",

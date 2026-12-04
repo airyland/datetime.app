@@ -520,16 +520,25 @@
       "currentTime": "L'ora locale attuale a {cityName}, {country} è {currentTime}. {cityName} si trova nel fuso orario {timezone}.",
       "daylightSaving": "Questo dipende dalle normative locali di {country}. L'ora attuale è {currentTime}, che si regola automaticamente per l'ora legale quando applicabile.",
       "utcDifference": "{cityName} segue l'orario {timezone}. L'offset attuale da UTC è di {offset} ore.",
-      "timeComparison": "Ecco come l'ora attuale a {cityName} si confronta con quella di altre grandi città: {comparison}"
+      "timeComparison": "Ecco come l'ora attuale a {cityName} si confronta con quella di altre grandi città: {comparison}",
+      "currentTimeStable": "{cityName}, {country} si trova nel fuso orario {timezone} e adotta attualmente {longName} ({abbr}, {offset}). Consulta l’orologio in diretta in alto per l’ora esatta.",
+      "daylightSavingObserved": "Sì, {cityName} adotta l’ora legale passando tra {standardAbbr} ({standardOffset}) e {dstAbbr} ({dstOffset}). Il prossimo cambio è il {nextDate}.",
+      "daylightSavingNotObserved": "No, {cityName} non adotta l’ora legale e mantiene {standardAbbr} ({standardOffset}) tutto l’anno.",
+      "sunriseSunset": "Oggi a {cityName} l’alba è alle {sunrise}, il mezzogiorno solare alle {solarNoon} e il tramonto alle {sunset}, con una durata del giorno di {dayLength}."
     },
     "faqQuestions": {
       "currentTime": "Che ora è adesso a {cityName}?",
-      "daylightSaving": "{cityName} osserva l'ora legale?",
+      "daylightSaving": "{cityName} adotta l’ora legale?",
       "utcDifference": "Qual è la differenza di orario tra {cityName} e UTC?",
-      "timeComparison": "Come si confronta l'ora a {cityName} con quella di altre grandi città?"
+      "timeComparison": "Come si confronta l'ora a {cityName} con quella di altre grandi città?",
+      "sunriseSunset": "A che ora sono l’alba e il tramonto oggi a {cityName}?"
     },
     "sun": {
-      "dayLength": "Durata del giorno"
+      "dayLength": "Durata del giorno",
+      "solarNoon": "Mezzogiorno solare",
+      "dawn": "Alba civile",
+      "dusk": "Crepuscolo civile",
+      "vsYesterday": "{delta} rispetto a ieri"
     },
     "workingHours": {
       "title": "Orario di lavoro",
@@ -539,7 +548,10 @@
     },
     "timeComparisonSection": {
       "title": "Confronto orario",
-      "unavailable": "Il confronto orario non è al momento disponibile."
+      "unavailable": "Il confronto orario non è al momento disponibile.",
+      "compareLink": "Confronta {cityA} e {cityB}",
+      "overlapHours": "{hours} h di sovrapposizione",
+      "noOverlap": "Nessuna sovrapposizione 9–18"
     },
     "upcomingHolidays": {
       "title": "Prossime festività",
@@ -562,7 +574,58 @@
     "unixTimestamp": "Timestamp Unix",
     "utcTime": "Ora UTC",
     "metaTitle": "Ora attuale a {cityName}, {countryName} | Datetime.app",
-    "metaDescription": "Ora locale attuale a {cityName}, {countryName} (fuso orario {timezone})"
+    "metaDescription": "Ora locale attuale a {cityName}, {countryName} (fuso orario {timezone})",
+    "citiesBreadcrumb": "Città",
+    "metaDescriptionRich": "Ora locale attuale a {cityName}, {countryName} ({abbr}, {offset}). Orologio in diretta con ora legale ({timezone}), alba e tramonto, festività e fuso orario.",
+    "overview": {
+      "title": "Panoramica oraria",
+      "summaryWithDst": "{cityName}, {country} utilizza il fuso orario {timezone} ({abbr}, {offset}) e adotta l’ora legale alternando tra {standardAbbr} ({standardOffset}) e {dstAbbr} ({dstOffset}).",
+      "summaryNoDst": "{cityName}, {country} utilizza il fuso orario {timezone} ({abbr}, {offset}) tutto l’anno senza ora legale.",
+      "solarSentence": "Oggi a {cityName} il sole sorge alle {sunrise} e tramonta alle {sunset}, con {dayLength} di luce."
+    },
+    "dst": {
+      "title": "Ora legale (DST)",
+      "observed": "Adottata",
+      "notObserved": "Non adottata",
+      "activeNow": "Ora legale attiva",
+      "standardNow": "Ora solare",
+      "standardTime": "Ora solare",
+      "daylightTime": "Ora legale",
+      "nextChange": "Prossimo cambio",
+      "inDays": "tra {days} giorni",
+      "springForward": "Lancette avanti di 1 ora ({from} → {to})",
+      "fallBack": "Lancette indietro di 1 ora ({from} → {to})",
+      "noDstNote": "{cityName} rimane su {offset} ({abbr}) tutto l’anno senza cambio d’ora."
+    },
+    "related": {
+      "title": "Città correlate",
+      "description": "Esplora l’ora locale nelle città vicine, dello stesso paese e dello stesso fuso orario.",
+      "sameCountry": "Altre città ({country})",
+      "nearby": "Città vicine",
+      "sameTimezone": "Stesso fuso orario ({offset})",
+      "distanceKm": "{km} km",
+      "viewTimezone": "Vedi fuso IANA",
+      "otherLanguages": "Questa pagina in altre lingue"
+    },
+    "directory": {
+      "metaTitle": "Elenco Città del Mondo — Ora Locale per Regione | Datetime.app",
+      "metaDescription": "Sfoglia l’ora locale attuale, gli offset UTC e i fusi orari per {count} grandi città nel mondo.",
+      "eyebrow": "Elenco orologio mondiale",
+      "title": "Città del mondo",
+      "description": "Ora locale attuale, fusi orari e ora legale per {count} città principali.",
+      "searchPlaceholder": "Cerca città, paesi o fusi orari...",
+      "allRegions": "Tutte le regioni",
+      "citiesCount": "{count} città",
+      "noResults": "Nessuna città trovata.",
+      "regions": {
+        "North America": "Nord America",
+        "South America": "Sud America",
+        "Europe": "Europa",
+        "Asia": "Asia",
+        "Africa": "Africa",
+        "Oceania": "Oceania"
+      }
+    }
   },
   "common": {
     "date": "Data",
